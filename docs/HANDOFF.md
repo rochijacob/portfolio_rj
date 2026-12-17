@@ -2,7 +2,7 @@
 
 Documento para que otro agente (o Rocío) retome el trabajo sin el historial de la conversación. Actualizalo cada vez que cambie una decisión.
 
-Última actualización: 2026-11-17.
+Última actualización: 2026-12-17.
 
 ## Objetivo
 
@@ -12,6 +12,19 @@ Un portfolio personal bilingüe (EN/ES) para Rocío Jacob, Buenos Aires.
 - **Después:** que también funcione como landing hacia venture capital (criterio de producto, finanzas, curiosidad).
 
 ## Estado
+
+**Blog inaugurado con el análisis de Uber (2026-12-17, lo más reciente; publicado en `main` a pedido de Rocío).** Rocío mandó un paquete (`uber.json`, `uber.md`, 8 gráficos PNG, el reporte PDF de 22 páginas en español y una spec) y pidió generar el artículo, publicarlo y adaptar los recursos a la estética de la web.
+
+- **Páginas:** `blog/uber.html` (EN) y `blog/uber-es.html` (ES), estáticas y generadas en el build (se leen sin JS; el JS solo cambia el tema). Plantilla de diseño en `src/site-post.html`; render en `src/blog.mjs`; datos y textos del post en `src/posts/uber.mjs`. Para sumar otra empresa: copiar ese archivo, cambiar datos y textos, y listarlo en `POSTS` de `src/blog.mjs`. Excepción deliberada a "todo texto en `content`": el cuerpo de los posts vive en `src/posts/` para no inflar `core.js`, que se incrusta en cada página. El listado de la home sí está en `content.writing`.
+- **Estética:** la estructura del artículo de A (título serif centrado, columna angosta, recuadro de nota) con las reglas de H (un acento, líneas finas, Geist + Geist Mono, punteado, mismo tema claro/oscuro con la clave `rj-theme`). Sin las tarjetas ni el verde de la spec: el rating es una etiqueta en azul y el potencial lleva signo.
+- **Gráficos redibujados** como SVG en la paleta del sitio (siguen el tema oscuro y el idioma), con dos versiones (ancha y angosta) para que el texto se lea en celular. Datos exactos de las tablas del PDF (crecimiento implícito, comparables, escenarios). La serie de precio de 12 meses se digitalizó del PNG original (`src/posts/uber-price.json`); es aproximada y la fuente lo dice ("Redibujado del reporte"). Los PNG originales no se suben.
+- **Contenido:** EN sale de `uber.md`; ES, del texto del PDF. Se reordenaron los gráficos de "Key charts" dentro de cada sección, se sumó el "En simple" del shopping (del PDF) y un recuadro inicial que remite al PDF. Redacción del agente, **falta el visto bueno de Rocío**: titular ("El mercado cotiza a Uber como si dejara de crecer", tomado de la tapa del PDF y de la imagen OG), bajada, recuadro inicial y la línea del listado en la home.
+- **Potencial** se calcula en el build: valor ponderado / último cierre − 1 (+35,4 % con 82,0 / 60,55). Para actualizar el precio: editar `lastClose` en `src/posts/uber.mjs`. Valor justo, ponderado y escenarios solo cambian con un análisis nuevo, que además suma una entrada en `updates`.
+- **Imagen para compartir** propia por idioma (`blog/uber/og-en.png`, `og-es.png`), en el estilo del sitio, generada con `node scripts/render-post-og.js`. El PDF se descarga desde `blog/uber/uber-research.pdf` (en EN se aclara que está en español).
+- **Home:** nueva sección "Escritos" / "Writing" antes de Libros, con la lista de `content.writing`. No se agregó al dock (cinco botones no entran bien en tamaños medianos).
+- **Sitemap:** incluye las dos páginas del post.
+- **Pendiente:** la URL de Substack. Mientras `links.substack` esté vacío, no se muestran ni el botón "Leer en Substack" ni el bloque de suscripción (no se inventó un link).
+- **Verificado:** build, `check.js`, `check-studio.js`, capturas del post en 1280 y 390 px, claro y oscuro, sin desborde ni errores de consola. `check-seo.js` falla en el cambio de idioma de la home con JS, igual que antes de este cambio (no es una regresión).
 
 Borrador local de los croquis de proyectos: gimnasio en corte con cubierta en dientes de sierra, escenario con cubierta curva y sala de lectura con tres arcos. Son escenas ilustrativas, no retratos de las sedes reales.
 
@@ -270,6 +283,11 @@ scripts/check-lab.js     comportamiento del laboratorio (tema, demo del artícul
 scripts/check-same.js    H idéntica antes y después de tocar algo compartido
 site-A-article.html      artículo de A (generado)
 site-I-talk.html         dirección I (generado)
+src/site-post.html       plantilla de diseño de los posts del blog
+src/blog.mjs             arma blog/<slug>.html y blog/<slug>-es.html (lo llama build.mjs)
+src/posts/<slug>.mjs     datos y textos EN/ES de cada post
+blog/                    SALIDA GENERADA de los posts, más sus recursos (blog/<slug>/: PDF e imágenes OG)
+scripts/render-post-og.js imágenes para compartir de cada post
 site-*.html (raíz)       SALIDA GENERADA. No editar a mano.
 index.html               H, la publicada (generada desde site-H-studio)
 compare.html             portada del laboratorio (a mano)
@@ -362,13 +380,13 @@ Caso de trabajos finales: Rocío reescribió el texto completo (2026-11-15) y co
 Sin respuesta todavía:
 
 - Si los "porqué" del Lab la representan (vinieron de un borrador, como propuesta).
-- Si la línea de equity research ("Sostengo un proceso estructurado de equity research...") puede ser pública.
+- Si la línea de equity research ("Sostengo un proceso estructurado de equity research...") puede ser pública. (Ya publicó un análisis de acciones en el blog, pero esa línea puntual no se tocó.)
 - Qué ideas del laboratorio (A, artículo, B, D, I) quiere llevar a H, y si aprueba los textos nuevos de I, las notas de A y los rótulos de B.
 
 Los carga Rocío más adelante:
 
 - Una línea propia por libro. Los 8 títulos ya están cargados (Shoe Dog, Sapiens, Factfulness, Life 3.0, Creativity, Inc., The Hard Thing About Hard Things, Brave New World, Fahrenheit 451), pero cada `note` es una descripción neutra, no su opinión. Tampoco definió la "convicción" que usa D (se muestra "—").
-- 3 artículos reales (`content.writing`).
+- Más artículos (`content.writing` y `src/posts/`). El primero, Uber, ya está publicado.
 - `profile.jpg`.
 - Revisar su GitHub público antes de publicar: el footer enlaza al perfil y los repos pueden mostrar nombres de empresas.
 

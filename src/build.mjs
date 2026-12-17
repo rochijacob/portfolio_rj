@@ -2,6 +2,7 @@
 // Usage: node src/build.mjs
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { prerender, origin } from './seo.mjs';
+import { buildBlog } from './blog.mjs';
 const dir = new URL(".", import.meta.url);
 const core = readFileSync(new URL("core.js", dir), "utf8");
 for (const f of ["site-A-notebook", "site-A-article", "site-B-dock", "site-D-ledger", "site-I-talk", "site-J-hero", "site-H-studio"]) {
@@ -17,8 +18,9 @@ for (const f of ["site-A-notebook", "site-A-article", "site-B-dock", "site-D-led
     writeFileSync(new URL(`../${f}.html`, dir), out.replace('</head>', '<meta name="robots" content="noindex,follow"></head>'));
   }
 }
+const posts = buildBlog(dir, origin);
 writeFileSync(new URL('../robots.txt', dir), `User-agent: *\nAllow: /\nSitemap: ${origin}sitemap.xml\n`);
-writeFileSync(new URL('../sitemap.xml', dir), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'es.html'].map(path => `  <url><loc>${origin}${path}</loc></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(new URL('../sitemap.xml', dir), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'es.html', ...posts].map(path => `  <url><loc>${origin}${path}</loc></url>`).join('\n')}\n</urlset>\n`);
 for (const [slug, source, placement] of [['x', 'x', 'bio'], ['in', 'linkedin', 'profile']]) {
   for (const language of ['', 'en', 'es']) {
     const lang = language || 'en';

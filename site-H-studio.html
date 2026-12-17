@@ -356,11 +356,11 @@ const content = {
     { title: "Fahrenheit 451", author: "Ray Bradbury", spine: { bg: "#d62818", fg: "#111111", ac: "#ffd23f", font: "Anton,Impact,sans-serif", w: 36, h: 208, up: 1 }, note: { en: "", es: "" }, url: "", conviction: "" }
   ],
 
-  // REPLACE: paste real articles. date is "YYYY-MM".
+  // Published posts, newest first. The post itself lives in src/posts/<slug>.mjs and is built by src/blog.mjs.
   writing: [
-    { title: { en: "[ARTICLE TITLE 1]", es: "[TÍTULO DEL ARTÍCULO 1]" }, date: "2026-10", url: "" }, // REPLACE
-    { title: { en: "[ARTICLE TITLE 2]", es: "[TÍTULO DEL ARTÍCULO 2]" }, date: "2026-07", url: "" }, // REPLACE
-    { title: { en: "[ARTICLE TITLE 3]", es: "[TÍTULO DEL ARTÍCULO 3]" }, date: "2026-03", url: "" }  // REPLACE
+    { date: "2026-12", url: { en: "blog/uber.html", es: "blog/uber-es.html" },
+      title: { en: "Uber is priced as if it stopped growing", es: "El mercado cotiza a Uber como si dejara de crecer" },
+      dek: { en: "Equity research: business model, comps, DCF valuation and scenarios.", es: "Análisis de acciones: modelo de negocio, comparables, valuación por DCF y escenarios." } }
   ],
 
   en: {
@@ -1128,6 +1128,8 @@ function render(t) {
 
   ${sec("about", t.h.about, `${portrait()}<p class="lead">${t.profile[0]}</p>${t.profile.slice(1).map(p => `<p>${p}</p>`).join("")}
     <div class="experience" id="experience"><h3>${t.expFold}</h3><h4>${t.expWork}</h4><ul class="xp">${workHistory(t)}</ul><h4>${t.expEdu}</h4><ul class="xp">${t.timeline.filter(e => e.kind === "edu").map(e => `<li><span><b>${e.role}</b><span class="s">${e.org}</span></span><span class="k">${e.when}</span></li>`).join("")}</ul></div>`)}
+
+  ${sec("writing", t.h.writing, `<p>${t.writingIntro}</p><ul class="xp posts">${content.writing.map(w => `<li><span><a href="${w.url[lang]}"><b>${w.title[lang]}</b></a><span class="s">${w.dek[lang]}</span></span><span class="k">${fmtDate(w.date)}</span></li>`).join("")}</ul>`)}
 
   ${sec("books", t.h.books, `${offClock()}${bookShelf()}`)}
 
