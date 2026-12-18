@@ -2,7 +2,7 @@
 
 Documento para que otro agente (o Rocío) retome el trabajo sin el historial de la conversación. Actualizalo cada vez que cambie una decisión.
 
-Última actualización: 2026-12-17.
+Última actualización: 2026-12-18.
 
 ## Objetivo
 
@@ -13,13 +13,22 @@ Un portfolio personal bilingüe (EN/ES) para Rocío Jacob, Buenos Aires.
 
 ## Estado
 
+**Segundo post (Vista Energy) y precio automático (2026-12-18, lo más reciente; publicado en `main` a pedido de Rocío).**
+
+- **Vista Energy (VIST):** `blog/vista.html` y `blog/vista-es.html`, desde el paquete de Rocío (`vista.json`, `vista.md`, 6 gráficos; sin PDF). El EN sale de su `.md`; el **ES es traducción del agente** (el paquete no traía fuente en español). Titular tomado de su imagen OG ("Vista is priced for US$74 oil" / "El precio de Vista ya supone petróleo a US$74"); la bajada, la línea de la home y la traducción completa **esperan su visto bueno**.
+- **Rating "Evitar":** etiqueta con borde, sin relleno (la paleta no tiene rojo; el texto del rating ya lo dice). El potencial negativo lleva el signo −.
+- **Gráficos de Vista** redibujados en la paleta con los valores impresos en sus gráficos (producción, márgenes, petróleo implícito, escenarios). En el de comparables, el margen de cada par no venía impreso: se midió sobre su gráfico (VIST 37,6 % coincide con el texto) y la fuente lo aclara.
+- **`src/blog.mjs` ahora tiene gráficos genéricos** (`series`, `hbar`, `scatter`, `vbar`, `line`) definidos por datos en `post.data.charts`; el de escenarios se arma solo desde `scenarios`. Uber pasó a ese formato sin cambios visibles. Un post nuevo es un `src/posts/<slug>.mjs` más su línea en `POSTS` y en `content.writing`, y sus tarjetas en `scripts/render-post-og.js`.
+- **Precio automático:** `.github/workflows/prices.yml` corre de lunes a viernes a las 22:17 UTC (después del cierre de Nueva York) y también a mano desde Actions. Ejecuta `scripts/update-prices.mjs`, que trae el último cierre completo de cada ticker desde el endpoint público de Yahoo Finance (sin clave, no oficial). Escribe `src/posts/prices.json`, reconstruye y, si cambió algo, hace commit en `main` como github-actions[bot]. Si Yahoo falla, no toca nada. Cambian el "último cierre", el potencial y la columna "vs. último cierre"; el valor justo, los escenarios, el texto y la imagen OG (que muestran el precio del análisis, `referencePrice`) no cambian. La tarjeta muestra "Analizada a US$X (fecha)" cuando el cierre ya no es el del análisis. Yahoo deja vacía la última barra diaria y da ese cierre en `meta.regularMarketPrice`: el script lo contempla.
+- **Diferencia a revisar:** para VIST, Yahoo da US$48,50 al 16-12-2026, mientras el paquete usa US$51,16 con fecha 16-12-2026 (export de S&P Global). Puede ser una diferencia de fecha del export. No se cambió el análisis. Para Uber, Yahoo da US$60,55 al 10-12-2026, igual que el paquete.
+
 **Blog inaugurado con el análisis de Uber (2026-12-17, lo más reciente; publicado en `main` a pedido de Rocío).** Rocío mandó un paquete (`uber.json`, `uber.md`, 8 gráficos PNG, el reporte PDF de 22 páginas en español y una spec) y pidió generar el artículo, publicarlo y adaptar los recursos a la estética de la web.
 
 - **Páginas:** `blog/uber.html` (EN) y `blog/uber-es.html` (ES), estáticas y generadas en el build (se leen sin JS; el JS solo cambia el tema). Plantilla de diseño en `src/site-post.html`; render en `src/blog.mjs`; datos y textos del post en `src/posts/uber.mjs`. Para sumar otra empresa: copiar ese archivo, cambiar datos y textos, y listarlo en `POSTS` de `src/blog.mjs`. Excepción deliberada a "todo texto en `content`": el cuerpo de los posts vive en `src/posts/` para no inflar `core.js`, que se incrusta en cada página. El listado de la home sí está en `content.writing`.
 - **Estética:** la estructura del artículo de A (título serif centrado, columna angosta, recuadro de nota) con las reglas de H (un acento, líneas finas, Geist + Geist Mono, punteado, mismo tema claro/oscuro con la clave `rj-theme`). Sin las tarjetas ni el verde de la spec: el rating es una etiqueta en azul y el potencial lleva signo.
 - **Gráficos redibujados** como SVG en la paleta del sitio (siguen el tema oscuro y el idioma), con dos versiones (ancha y angosta) para que el texto se lea en celular. Datos exactos de las tablas del PDF (crecimiento implícito, comparables, escenarios). La serie de precio de 12 meses se digitalizó del PNG original (`src/posts/uber-price.json`); es aproximada y la fuente lo dice ("Redibujado del reporte"). Los PNG originales no se suben.
 - **Contenido:** EN sale de `uber.md`; ES, del texto del PDF. Se reordenaron los gráficos de "Key charts" dentro de cada sección, se sumó el "En simple" del shopping (del PDF) y un recuadro inicial que remite al PDF. Redacción del agente, **falta el visto bueno de Rocío**: titular ("El mercado cotiza a Uber como si dejara de crecer", tomado de la tapa del PDF y de la imagen OG), bajada, recuadro inicial y la línea del listado en la home.
-- **Potencial** se calcula en el build: valor ponderado / último cierre − 1 (+35,4 % con 82,0 / 60,55). Para actualizar el precio: editar `lastClose` en `src/posts/uber.mjs`. Valor justo, ponderado y escenarios solo cambian con un análisis nuevo, que además suma una entrada en `updates`.
+- **Potencial** se calcula en el build: valor ponderado / último cierre − 1 (+35,4 % con 82,0 / 60,55 el día del análisis). El último cierre ahora se actualiza solo (ver arriba). Valor justo, ponderado y escenarios solo cambian con un análisis nuevo, que además suma una entrada en `updates`.
 - **Imagen para compartir** propia por idioma (`blog/uber/og-en.png`, `og-es.png`), en el estilo del sitio, generada con `node scripts/render-post-og.js`. El PDF se descarga desde `blog/uber/uber-research.pdf` (en EN se aclara que está en español).
 - **Home:** nueva sección "Escritos" / "Writing" antes de Libros, con la lista de `content.writing`. No se agregó al dock (cinco botones no entran bien en tamaños medianos).
 - **Sitemap:** incluye las dos páginas del post.
@@ -288,6 +297,8 @@ src/blog.mjs             arma blog/<slug>.html y blog/<slug>-es.html (lo llama b
 src/posts/<slug>.mjs     datos y textos EN/ES de cada post
 blog/                    SALIDA GENERADA de los posts, más sus recursos (blog/<slug>/: PDF e imágenes OG)
 scripts/render-post-og.js imágenes para compartir de cada post
+src/posts/prices.json    último cierre por ticker (lo escribe scripts/update-prices.mjs)
+.github/workflows/prices.yml  actualización diaria del precio y commit en main
 site-*.html (raíz)       SALIDA GENERADA. No editar a mano.
 index.html               H, la publicada (generada desde site-H-studio)
 compare.html             portada del laboratorio (a mano)

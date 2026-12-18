@@ -1,0 +1,40 @@
+# Updates the "last close" of every blog post once per weekday, after the New York close,
+# rebuilds the site and commits to main (GitHub Pages publishes from main).
+# Only src/posts/prices.json and the generated blog pages change. The analysis never changes here.
+name: Update blog prices
+
+on:
+  schedule:
+    - cron: "17 22 * * 1-5" # 22:17 UTC, after the 16:00 New York close in summer and winter time
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prices
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch the latest closes
+        run: node scripts/update-prices.mjs
+      - name: Rebuild the site
+        run: node src/build.mjs
+      - name: Commit if the prices changed
+        run: |
+          if git diff --quiet -- src/posts/prices.json; then echo "No new close."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A src/posts/prices.json blog
+          git commit -m "Update blog prices ($(date -u +%F))"
+          git pull --rebase origin main
+          git push origin HEAD:main
