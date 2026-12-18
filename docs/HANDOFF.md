@@ -13,6 +13,8 @@ Un portfolio personal bilingüe (EN/ES) para Rocío Jacob, Buenos Aires.
 
 ## Estado
 
+**Kit visual para los reportes PDF (2026-12-18).** Rocío pidió que los reportes de equity research que arma su agente tengan la estética de la web. En `docs/report-kit/`: `README.md` (guía para el agente: tokens, tipografía, componentes, gráficos, qué no hacer y lista de control), `report.css` (hoja A4 para Chrome headless), `ejemplo.html` y `ejemplo.pdf` (muestra con datos reales del reporte de Uber), `obelisco.svg` (el croquis del hero) y `fonts/` (Geist, Geist Mono e Instrument Serif, OFL, para imprimir sin internet). Se entrega también comprimido en `docs/report-kit.zip`. El encabezado de página se define por reporte con un `<style>@page{...}</style>` (Chrome no soporta `string-set`). No toca el sitio.
+
 **Segundo post (Vista Energy) y precio automático (2026-12-18, lo más reciente; publicado en `main` a pedido de Rocío).**
 
 - **Vista Energy (VIST):** `blog/vista.html` y `blog/vista-es.html`, desde el paquete de Rocío (`vista.json`, `vista.md`, 6 gráficos; sin PDF). El EN sale de su `.md`; el **ES es traducción del agente** (el paquete no traía fuente en español). Titular tomado de su imagen OG ("Vista is priced for US$74 oil" / "El precio de Vista ya supone petróleo a US$74"); la bajada, la línea de la home y la traducción completa **esperan su visto bueno**.

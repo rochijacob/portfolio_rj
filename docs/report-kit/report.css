@@ -1,0 +1,184 @@
+/* Reportes de Rocío Jacob · hoja de estilos para PDF (A4, HTML → Chrome headless).
+   Misma estética que rochijacob.com y su blog: crema y azul, un solo acento celeste, líneas finas
+   en vez de cajas, Geist + Geist Mono y un poco de Instrument Serif. Ver README.md. */
+
+@font-face{font-family:"Geist";src:url(fonts/Geist.woff2) format("woff2");font-weight:100 900;font-style:normal}
+@font-face{font-family:"Geist Mono";src:url(fonts/GeistMono.woff2) format("woff2");font-weight:100 900;font-style:normal}
+@font-face{font-family:"Instrument Serif";src:url(fonts/InstrumentSerif-Regular.woff2) format("woff2");font-weight:400;font-style:normal}
+@font-face{font-family:"Instrument Serif";src:url(fonts/InstrumentSerif-Italic.woff2) format("woff2");font-weight:400;font-style:italic}
+
+:root{
+  /* Paleta: la misma de la web (tema claro). No agregar colores. */
+  --bg:#f4f6f7;      /* papel */
+  --ink:#003049;     /* texto y elementos principales */
+  --soft:#4a6676;    /* texto secundario, etiquetas, fuentes */
+  --acc:#5a8fb1;     /* único acento: celeste */
+  --blue:#1b5e85;    /* acento fuerte: potencial positivo, marcas, links */
+  --hair:rgba(0,48,73,.16);  /* líneas finas */
+  --wash:rgba(90,143,177,.2);/* fondo de recuadros destacados */
+  --dot:rgba(0,48,73,.06);   /* puntos del papel */
+  --pink:#e56b9a;    /* solo resaltado; nunca en datos */
+  --serif:"Instrument Serif",Georgia,serif;
+  --txt:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+
+/* ---------- Página ---------- */
+@page{
+  size:A4;margin:22mm 18mm 20mm;background:#f4f6f7;
+  /* El texto de arriba cambia por reporte: redefinilo en el <head> del reporte (ver README). */
+  @top-left{content:"TICKER · MERCADO";font:400 7.5pt var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#4a6676;vertical-align:bottom;padding-bottom:4mm}
+  @top-right{content:"EQUITY RESEARCH · MES AAAA";font:400 7.5pt var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#4a6676;vertical-align:bottom;padding-bottom:4mm}
+  @bottom-left{content:"Rocío Jacob · Análisis independiente";font:400 7.5pt var(--txt);color:#4a6676;vertical-align:top;padding-top:4mm}
+  @bottom-right{content:counter(page,decimal-leading-zero);font:500 7.5pt var(--mono);letter-spacing:.06em;color:#003049;vertical-align:top;padding-top:4mm}
+}
+@page cover{margin:0;@top-left{content:none}@top-right{content:none}@bottom-left{content:none}@bottom-right{content:none}}
+
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 10pt/1.6 var(--txt);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;hyphens:manual}
+::selection{background:color-mix(in srgb,var(--pink) 42%,transparent)}
+
+/* El papel punteado de la web: solo en tapa y aperturas de sección, para no cansar en la lectura. */
+.paper{background:var(--bg) radial-gradient(circle,var(--dot) .9px,transparent 1.1px) 0 0/5.5mm 5.5mm}
+
+/* ---------- Tipografía ---------- */
+.k{font:400 7.5pt/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+h1,h2,h3{color:var(--ink);break-after:avoid}
+h2{font:500 17pt/1.25 var(--txt);letter-spacing:-.02em;margin:0 0 4mm}
+h3{font:600 10.5pt/1.4 var(--txt);margin:6mm 0 2mm}
+p{margin:0 0 3.2mm;orphans:3;widows:3;text-wrap:pretty}
+.lead{font-size:11.5pt;line-height:1.55;color:var(--soft)}
+.s{font-size:8.5pt;color:var(--soft)}
+b,strong{font-weight:600}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:.2em}
+.up{color:var(--blue)}            /* potencial positivo: azul con + */
+.down{color:var(--ink)}           /* negativo: tinta con − (U+2212). No hay rojo. */
+/* Etiquetas de origen del dato: [C] reportado, [D] derivado, [E] estimación */
+.tag{font:400 6.5pt var(--mono);letter-spacing:.04em;color:var(--soft);vertical-align:.35em;margin-left:.15em}
+
+/* ---------- Tapa ---------- */
+.cover{page:cover;width:210mm;height:297mm;padding:22mm 20mm 18mm;display:flex;flex-direction:column;break-after:page;position:relative}
+.cover .brand{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--hair);padding-bottom:4mm}
+.cover .brand b{font:600 10pt var(--txt);letter-spacing:-.01em}
+.cover .mid{margin:auto 0;text-align:center}
+.cover .tick{font:500 9pt var(--mono);letter-spacing:.12em;color:var(--ink)}
+.cover h1{font:400 46pt/1.02 var(--serif);letter-spacing:-.015em;margin:5mm auto 6mm;max-width:160mm;text-wrap:balance}
+.cover h1 em{color:var(--acc)}
+.cover .dek{font-size:13pt;line-height:1.5;color:var(--soft);max-width:130mm;margin:0 auto 10mm;text-wrap:balance}
+.cover .verdict{display:flex;justify-content:center;align-items:center;gap:4mm 9mm;flex-wrap:wrap;font-size:10pt}
+.cover .verdict span b{font-weight:600}
+.cover .foot{display:flex;justify-content:space-between;gap:6mm;border-top:1px solid var(--hair);padding-top:4mm}
+.cover .art{position:absolute;right:20mm;bottom:30mm;width:40mm}
+
+/* ---------- Rating ---------- */
+.pill{display:inline-block;font:500 8pt/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:2.2mm 3.4mm;border-radius:6px;border:1px solid var(--ink)}
+.pill.buy{background:var(--ink);color:var(--bg)}       /* Comprar: relleno tinta */
+.pill.hold{background:var(--wash);border-color:var(--acc)} /* Mantener: lavado celeste */
+.pill.avoid{background:transparent}                    /* Evitar / Vender: solo borde */
+
+/* ---------- Apertura de sección ---------- */
+.section{break-before:page}
+.opener{display:grid;grid-template-columns:22mm 1fr;align-items:baseline;border-top:1px solid var(--ink);padding-top:3mm;margin-bottom:7mm}
+.opener .num{font:500 9pt var(--mono);letter-spacing:.06em;color:var(--acc)}
+.opener h2{margin:0}
+.opener .lead{grid-column:2;margin:2.5mm 0 0}
+
+/* ---------- Grilla: etiquetas a la izquierda, contenido a la derecha (como la web) ---------- */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 52mm;gap:0 10mm}
+.side dl,.facts{margin:0}
+.side dt,.facts dt{font:400 7pt/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);padding-top:2.6mm;border-top:1px solid var(--hair)}
+.side dt:first-child{border-top:0;padding-top:0}
+.side dd,.facts dd{margin:.8mm 0 2.6mm;font-weight:500}
+.side dd .big{font-size:15pt}
+
+/* ---------- Cifras clave ---------- */
+.metrics{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0 6mm;border-top:1px solid var(--hair);margin:6mm 0}
+.metrics>div{padding-top:3mm}
+.metrics dt{font:400 7pt/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.metrics dd{margin:1.2mm 0 0}
+.big{display:block;font:500 17pt/1.15 var(--txt);letter-spacing:-.02em}
+.metrics.sm .big{font-size:13pt;white-space:nowrap}  /* 5 o más cifras en una fila */
+
+/* ---------- Recuadros (máximo uno o dos por página) ---------- */
+.plain{border-left:2px solid var(--acc);padding:.5mm 0 .5mm 5mm;margin:6mm 0;break-inside:avoid}
+.plain .k{display:block}
+.plain p{margin:1mm 0 0;font:italic 400 14pt/1.35 var(--serif)}
+.note{border:1px dashed var(--hair);border-radius:10px;padding:4mm 5mm;color:var(--soft);font-size:9pt;margin:5mm 0;break-inside:avoid}
+.watch{background:var(--wash);border-radius:10px;padding:5mm 6mm;margin:6mm 0;break-inside:avoid}
+.watch h3{margin:0 0 3mm}
+.watch dl{margin:0;display:grid;grid-template-columns:38mm 1fr;gap:2mm 6mm}
+.watch dt{font:400 7pt/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.watch dd{margin:0}
+
+/* ---------- Listas ---------- */
+.pts{list-style:none;margin:0 0 4mm;padding:0}
+.pts li{padding:2.6mm 0;border-top:1px solid var(--hair);break-inside:avoid}
+.pts li:first-child{border-top:0;padding-top:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}
+.two>div>.k{display:block;border-bottom:1px solid var(--ink);padding-bottom:1.5mm;margin-bottom:2.6mm}
+
+/* ---------- Índice ---------- */
+.toc{list-style:none;margin:0;padding:0}
+.toc li{display:grid;grid-template-columns:16mm 1fr auto;align-items:baseline;padding:3.2mm 0;border-top:1px solid var(--hair);font-size:11pt}
+.toc li:last-child{border-bottom:1px solid var(--hair)}
+.toc .num,.toc .pg{font:500 8.5pt var(--mono);letter-spacing:.06em;color:var(--soft)}
+
+/* ---------- Tablas ---------- */
+table{width:100%;border-collapse:collapse;font-size:8.8pt;margin:2mm 0 1mm;break-inside:auto}
+thead{display:table-header-group}
+tr{break-inside:avoid}
+table.keep{break-inside:avoid}            /* tablas cortas: no partir entre páginas */
+th,td{text-align:left;padding:2.2mm 3mm 2.2mm 0;border-top:1px solid var(--hair);vertical-align:top}
+thead th{font:400 6.8pt/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);border-top:0;padding-bottom:1.6mm}
+tbody th{font-weight:500}
+.n{text-align:right;white-space:nowrap}
+th:last-child,td:last-child{padding-right:0}
+tr.me th,tr.me td{background:var(--wash)}           /* la empresa analizada dentro de comparables */
+tfoot th,tfoot td{border-top:1px solid var(--ink);font-weight:600}
+caption{caption-side:top;text-align:left;font-weight:600;font-size:9.5pt;padding-bottom:2mm}
+
+/* ---------- Gráficos (SVG en línea) ---------- */
+figure{margin:6mm 0 7mm;break-inside:avoid}
+figcaption .k{display:block;margin-bottom:.6mm}
+figcaption b{display:block;font-weight:600;font-size:10pt;line-height:1.35}
+figcaption span{display:block;font-size:8.5pt;color:var(--soft);margin-bottom:3mm}
+figure svg{display:block;width:100%;height:auto;overflow:visible}
+.src{font:400 6.8pt/1.5 var(--mono);color:var(--soft);margin:2mm 0 0}
+svg text{font-family:var(--txt)}
+svg .grid{stroke:var(--hair);stroke-width:1}
+svg .base{stroke:var(--soft);stroke-width:1;opacity:.7}
+svg .zero{stroke:var(--soft);stroke-width:1;stroke-dasharray:2 3;opacity:.6}
+svg .ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+svg .ln-soft{fill:none;stroke:var(--acc);stroke-width:1.3;stroke-linejoin:round;opacity:.75}
+svg .dot{fill:var(--ink)}
+svg .med{stroke:var(--acc);stroke-width:1.2;stroke-dasharray:5 4}
+svg .price{stroke:var(--blue);stroke-width:1.3;stroke-dasharray:5 4}
+svg .bar-ink{fill:var(--ink)}
+svg .bar-acc{fill:var(--acc)}
+svg .bar-wash{fill:var(--wash);stroke:var(--acc);stroke-width:1}
+svg .ax{font:400 10px var(--mono);fill:var(--soft)}
+svg .lab{font-size:11.5px;fill:var(--ink)}
+svg .strong,svg .val{font-weight:600}
+svg .val{font-size:12px;fill:var(--ink)}
+svg .acc{fill:var(--blue)}
+
+/* ---------- Scorecard: tabla campo / valor; el veredicto cierra con regla de tinta ---------- */
+table.score th{width:62mm;font:400 7pt/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+table.score td{font-weight:500}
+table.score tr.verdict th,table.score tr.verdict td{border-top:1px solid var(--ink);padding-top:3mm}
+
+/* ---------- Aviso legal ---------- */
+.legal{font-size:8.5pt;color:var(--soft)}
+.legal h2{font-size:12pt;color:var(--ink)}
+
+.keep{break-inside:avoid}
+.break{break-before:page}
+
+/* ---------- Croquis (Obelisco, mismo trazo que la web) ---------- */
+.sk{display:block;width:100%;height:auto;fill:none;stroke:var(--ink);stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+.sk .outline{stroke-width:1.6}.sk .detail{stroke-width:.65}
+.sk .context{stroke:var(--soft);stroke-width:.75;opacity:.65}
+.sk .guide{stroke:var(--acc);stroke-width:.7;opacity:.9}
+.sk .wash{fill:var(--acc);fill-opacity:.09;stroke:none}
+.sk text{font:400 8px var(--mono);letter-spacing:.12em;fill:var(--soft);stroke:none}
