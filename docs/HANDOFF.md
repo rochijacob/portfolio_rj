@@ -32,7 +32,7 @@ Un portfolio personal bilingüe (EN/ES) para Rocío Jacob, Buenos Aires.
 - **Imagen para compartir** propia por idioma (`blog/uber/og-en.png`, `og-es.png`), en el estilo del sitio, generada con `node scripts/render-post-og.js`. El PDF se descarga desde `blog/uber/uber-research.pdf` (en EN se aclara que está en español).
 - **Home:** nueva sección "Escritos" / "Writing" antes de Libros, con la lista de `content.writing`. No se agregó al dock (cinco botones no entran bien en tamaños medianos).
 - **Sitemap:** incluye las dos páginas del post.
-- **Pendiente:** la URL de Substack. Mientras `links.substack` esté vacío, no se muestran ni el botón "Leer en Substack" ni el bloque de suscripción (no se inventó un link).
+- **Substack:** el post se publicó el 17-12-2026 (https://rocio795768.substack.com/p/uber-deep-dive-valuation). Con `links.substack` cargado se muestran el botón "Leer en Substack" y el bloque de suscripción. El PDF de `blog/uber/uber-research.pdf` se reemplazó por la versión que enlaza al post en la tapa y en las fuentes.
 - **Verificado:** build, `check.js`, `check-studio.js`, capturas del post en 1280 y 390 px, claro y oscuro, sin desborde ni errores de consola. `check-seo.js` falla en el cambio de idioma de la home con JS, igual que antes de este cambio (no es una regresión).
 
 Borrador local de los croquis de proyectos: gimnasio en corte con cubierta en dientes de sierra, escenario con cubierta curva y sala de lectura con tres arcos. Son escenas ilustrativas, no retratos de las sedes reales.

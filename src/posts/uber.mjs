@@ -35,7 +35,7 @@ export default {
           { t: 'LYFT', x: -2.1, y: 6.1, label: 6.1 }, { t: 'CART', x: 14.5, y: 8.5, label: 8.5, side: 'left', below: true }
         ] }
     },
-    links: { research: 'uber-research.pdf', substack: '' },
+    links: { research: 'uber-research.pdf', substack: 'https://rocio795768.substack.com/p/uber-deep-dive-valuation' },
     updates: []
   },
   en: {
