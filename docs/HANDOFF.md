@@ -13,7 +13,15 @@ Un portfolio personal bilingüe (EN/ES) para Rocío Jacob, Buenos Aires.
 
 ## Estado
 
-**Segundo post (Vista Energy) y precio automático (2026-12-18, lo más reciente; publicado en `main` a pedido de Rocío).**
+**Vista actualizado (2026-12-20, lo más reciente; publicado en `main` a pedido de Rocío).** Rocío mandó un paquete nuevo (`vista.json`, `vista.md`, imágenes) y el reporte en PDF de 24 páginas en español.
+
+- **Valores nuevos:** valor justo US$49,2 (antes 44,9), ponderado US$44,4 (−13 %), bear US$22,6, bull US$80,2, Brent implícito ≈US$72 (antes 74), retorno esperado 10,7 %, entrada ≈US$49. Fecha del análisis: 20-12-2026; la de publicación sigue en 18-12. El precio de referencia no cambió (US$51,16 al 16-12).
+- **Texto:** EN desde el `.md` nuevo (párrafo sobre el precio objetivo de Morgan Stanley, Brent 2027 en US$80, riesgo país de noviembre). En ES se usaron las ideas y cifras del PDF; la redacción sigue siendo del agente.
+- **Gráficos:** el de petróleo implícito tomó los puntos nuevos y perdió la línea del futuro de dic-2027 (como en el gráfico de ella); escenarios y títulos actualizados. Titular, OG y línea de la home pasan a US$72.
+- **Primera entrada en "Actualizaciones"** (EN y ES), desde `updates` del JSON. El `dateModified` del JSON-LD toma esa fecha.
+- **PDF:** `blog/vista/vista-research.pdf`, con botón "Reporte completo (PDF, 24 páginas)". Substack sigue vacío en el paquete: sin botón ni bloque de suscripción hasta que haya link.
+
+**Segundo post (Vista Energy) y precio automático (2026-12-18; publicado en `main` a pedido de Rocío).**
 
 - **Vista Energy (VIST):** `blog/vista.html` y `blog/vista-es.html`, desde el paquete de Rocío (`vista.json`, `vista.md`, 6 gráficos; sin PDF). El EN sale de su `.md`; el **ES es traducción del agente** (el paquete no traía fuente en español). Titular tomado de su imagen OG ("Vista is priced for US$74 oil" / "El precio de Vista ya supone petróleo a US$74"); la bajada, la línea de la home y la traducción completa **esperan su visto bueno**.
 - **Rating "Evitar":** etiqueta con borde, sin relleno (la paleta no tiene rojo; el texto del rating ya lo dice). El potencial negativo lleva el signo −.

@@ -12,8 +12,8 @@ const cards = {
     es: { kicker: 'NYSE: UBER · Análisis de acciones · Diciembre 2026', stats: [['US$89', 'Valor justo'], ['US$82', 'Valor ponderado'], ['US$60,55', 'Precio (10 dic)'], ['3% anual', 'Crecimiento implícito']] }
   },
   vista: {
-    en: { kicker: 'NYSE: VIST · Equity research · December 2026', stats: [['US$44.9', 'Fair value'], ['US$41.0', 'Weighted value'], ['US$51.16', 'Price (Dec 16)'], ['US$74', 'Implied Brent']] },
-    es: { kicker: 'NYSE: VIST · Análisis de acciones · Diciembre 2026', stats: [['US$44,9', 'Valor justo'], ['US$41,0', 'Valor ponderado'], ['US$51,16', 'Precio (16 dic)'], ['US$74', 'Brent implícito']] }
+    en: { kicker: 'NYSE: VIST · Equity research · December 2026', stats: [['US$49.2', 'Fair value'], ['US$44.4', 'Weighted value'], ['US$51.16', 'Price (Dec 16)'], ['US$72', 'Implied Brent']] },
+    es: { kicker: 'NYSE: VIST · Análisis de acciones · Diciembre 2026', stats: [['US$49,2', 'Valor justo'], ['US$44,4', 'Valor ponderado'], ['US$51,16', 'Precio (16 dic)'], ['US$72', 'Brent implícito']] }
   }
 };
 
