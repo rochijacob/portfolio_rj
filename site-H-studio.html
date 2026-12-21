@@ -38,7 +38,7 @@ gtag('config', 'G-FFMYCXQZFJ');
 :root[data-theme=dark]{--bg:#00202f;--acc:#7fb2d2;--ink:#f0f4f6;--soft:#a3b9c5;--hair:rgba(240,244,246,.17);--dot:rgba(240,244,246,.045);--blue:#a9d0e8}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg) radial-gradient(circle,var(--dot) 1.1px,transparent 1.3px) 0 0/22px 22px;color:var(--ink);font:400 1.0625rem/1.7 var(--txt);font-feature-settings:"tnum";-webkit-font-smoothing:antialiased;padding-bottom:120px;transition:background-color .3s}
+body{margin:0;background:var(--bg) radial-gradient(circle,var(--dot) 1.1px,transparent 1.3px) 0 0/22px 22px;color:var(--ink);font:400 1.0625rem/1.7 var(--txt);font-feature-settings:"tnum";-webkit-font-smoothing:antialiased;padding-bottom:120px}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:var(--hair);transition:text-decoration-color .2s,color .2s}
 a:hover{text-decoration-color:currentColor;color:var(--blue)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -115,6 +115,8 @@ dialog.case::backdrop{background:rgba(0,32,47,.42);backdrop-filter:blur(2px)}
 .case .case-result{color:var(--blue);font-weight:500;margin:0 0 20px}
 .case p{font-size:1.0625rem;line-height:1.65;margin:0}.case dl.f{margin:24px 0 0}
 .case>.k{display:block;padding-right:44px}
+.case .case-cta{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;color:var(--blue);font-weight:500;text-decoration-color:var(--hair)}
+.case .case-cta:hover{text-decoration-color:currentColor}
 .case .x-close{position:absolute;top:12px;right:12px;width:44px;height:44px;display:grid;place-items:center;border-radius:10px;font-size:1.5rem;line-height:1;color:var(--ink);cursor:pointer}
 .case .x-close:hover{background:var(--hair)}
 html:has(dialog.case[open]){overflow:hidden}
@@ -318,6 +320,7 @@ footer a{margin-left:22px;display:inline-block;padding:10px 0}footer a:first-chi
   @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.985)}}@keyframes fade{from{opacity:0}}
   @keyframes unfold{from{opacity:.3;transform:translateY(-4px)}}
   .dock .cat{transition:transform .25s ease-out}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:var(--ease)}
   #loader svg:first-child{animation:stepa .5s steps(1) infinite}#loader svg+svg{animation:stepb .5s steps(1) infinite}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -474,7 +477,7 @@ const content = {
     approach: "How I approach a project", moreTitle: "More about me", expFold: "Experience and education",
     expDetails: "View roles and dates",
     educationSummary: "Business Administration & Digital Business at Universidad de San Andrés; exchange at IE University. Master in Finance at San Andrés starting April 2027.",
-    copy: "Copy email", copied: "Copied", copySuccess: "Email copied to clipboard.", copyError: "Could not copy. Select the email address below to copy it manually.", orLinkedin: "or message me on LinkedIn",
+    caseCta: "Have something similar? Tell me about it", copy: "Copy email", copied: "Copied", copySuccess: "Email copied to clipboard.", copyError: "Could not copy. Select the email address below to copy it manually.", orLinkedin: "or message me on LinkedIn",
     think: { title: "How I think", intro: "The questions I ask on every project, in this order.", loop: "and back to the start",
       phases: { u: "Understand", b: "Build", l: "Learn" },
       steps: [
@@ -696,7 +699,7 @@ const content = {
     approach: "Cómo encaro un proyecto", moreTitle: "Más sobre mí", expFold: "Experiencia y formación",
     expDetails: "Ver roles y fechas",
     educationSummary: "Administración y Negocios Digitales en la Universidad de San Andrés; intercambio en IE University. Maestría en Finanzas en San Andrés desde abril de 2027.",
-    copy: "Copiar mail", copied: "Copiado", copySuccess: "Mail copiado al portapapeles.", copyError: "No se pudo copiar. Seleccioná el mail de abajo para copiarlo manualmente.", orLinkedin: "o escribime por LinkedIn",
+    caseCta: "¿Tenés algo parecido? Contámelo", copy: "Copiar mail", copied: "Copiado", copySuccess: "Mail copiado al portapapeles.", copyError: "No se pudo copiar. Seleccioná el mail de abajo para copiarlo manualmente.", orLinkedin: "o escribime por LinkedIn",
     think: { title: "Cómo pienso", intro: "Las preguntas que me hago en cada proyecto, en este orden.", loop: "y vuelta al inicio",
       phases: { u: "Entender", b: "Construir", l: "Aprender" },
       steps: [
@@ -1122,7 +1125,7 @@ function render(t) {
 
   <div id="work"><section class="picks" data-track-view="section_view" data-track-id="work"><h2>${t.talk.work}</h2><div class="pk">${main.map((c, i) => { const f = t.featured[c.code]; return `<a class="pick" href="#${fid(c)}" aria-haspopup="dialog" aria-controls="${fid(c)}" data-case="${c.code}" data-track-event="select_content" data-track-content-type="project" data-track-content-id="${c.code}"><span class="pic">${SKETCH[c.code]()}</span><span class="tx"><span class="k">${c.org} · ${c.when}</span><b>${f.title}</b><span class="sum">${f.summary}</span><span class="met"><span class="n">${f.number}</span>${f.label}</span><span class="go">${t.viewCase} ›</span></span></a>`; }).join("")}
     </div></section>
-    ${main.map(c => { const f = t.featured[c.code]; return `<dialog class="case" id="${fid(c)}" aria-labelledby="${fid(c)}-t" data-track-view="project_view" data-track-id="${c.code}"><button type="button" class="x-close" data-close aria-label="${esc(t.close)}">×</button><span class="k">${c.org} · ${c.when}</span><h3 id="${fid(c)}-t">${f.title}</h3><div class="case-sketch">${SKETCH[c.code]()}</div>${t.stories[c.code].map(paragraph => `<p>${paragraph}</p>`).join("")}${c.img ? `<img class="shot" src="${c.img}" alt="${esc(c.name)}" loading="lazy">` : ""}<dl class="f"><dt>${t.fact.role}</dt><dd>${c.role}</dd><dt>${t.fact.stack}</dt><dd>${c.tags.join(", ")}</dd></dl></dialog>`; }).join("")}
+    ${main.map(c => { const f = t.featured[c.code]; return `<dialog class="case" id="${fid(c)}" aria-labelledby="${fid(c)}-t" data-track-view="project_view" data-track-id="${c.code}"><button type="button" class="x-close" data-close aria-label="${esc(t.close)}">×</button><span class="k">${c.org} · ${c.when}</span><h3 id="${fid(c)}-t">${f.title}</h3><div class="case-sketch">${SKETCH[c.code]()}</div>${t.stories[c.code].map(paragraph => `<p>${paragraph}</p>`).join("")}${c.img ? `<img class="shot" src="${c.img}" alt="${esc(c.name)}" loading="lazy">` : ""}<dl class="f"><dt>${t.fact.role}</dt><dd>${c.role}</dd><dt>${t.fact.stack}</dt><dd>${c.tags.join(", ")}</dd></dl><a class="case-cta" href="#contact" data-to-contact data-track-event="contact_click" data-track-method="case" data-track-location="${c.code}">${t.caseCta}&nbsp;→</a></dialog>`; }).join("")}
     <details class="fold related reading" id="more-work"><summary><h3>${t.moreWork}</h3><span class="x" aria-hidden="true">+</span></summary><div class="b">${rest.map(c => `<h4>${c.name}</h4><p class="s">${c.org} · ${c.role} · ${c.when}</p><p>${caseBody(c)}</p>`).join("")}</div></details>
   </div>
 
@@ -1196,10 +1199,15 @@ function spy() {
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-theme-btn]"); if (!b) return;
   theme = theme === "dark" ? "light" : "dark"; store.set("rj-theme", theme);
-  document.documentElement.dataset.theme = theme;
-  b.setAttribute("aria-pressed", theme === "dark");
-  $("svg", b).innerHTML = themeIcon();
-  $('meta[name="theme-color"]').content = theme === "dark" ? "#00202f" : "#f4f6f7";
+  /* Every colour changes in the same frame; where supported, the whole page crossfades instead of
+     some parts switching before others. */
+  const swap = () => {
+    document.documentElement.dataset.theme = theme;
+    b.setAttribute("aria-pressed", theme === "dark");
+    $("svg", b).innerHTML = themeIcon();
+    $('meta[name="theme-color"]').content = theme === "dark" ? "#00202f" : "#f4f6f7";
+  };
+  if (document.startViewTransition && !calm.matches) document.startViewTransition(swap); else swap();
   track("theme_change", { selected_theme: theme });
 });
 document.addEventListener("click", e => {
@@ -1231,6 +1239,23 @@ document.addEventListener("close", e => { if (e.target.matches?.("dialog.case"))
 document.addEventListener("toggle", e => {
   if (e.target.matches("details.more") && e.target.open) track("case_open", { project_code: e.target.id.replace("case-", "") });
 }, true);
+/* "Have something similar?" at the end of a case: close it (the history entry the case added goes away),
+   then scroll to the contact section and put the focus on its first button. */
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-to-contact]"); if (!a) return;
+  const d = a.closest("dialog.case"); if (!d?.open) return;
+  e.preventDefault();
+  const pushed = history.state?.portfolioCase;
+  const go = () => {
+    history.replaceState(null, "", location.pathname + location.search + "#contact");
+    const c = $("#contact");
+    c.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" });
+    $(".btn", c)?.focus({ preventScroll: true });
+  };
+  if (pushed) addEventListener("popstate", () => setTimeout(go), { once: true });
+  d.close();
+  if (!pushed) go();
+});
 function closeMenu() {
   $(".dock")?.classList.remove("open");
   $("[data-menu]")?.setAttribute("aria-expanded", "false");
@@ -1267,19 +1292,24 @@ addEventListener("scroll", () => {
 }, { passive: true });
 addEventListener("resize", () => { spy(); walk(); if (innerWidth > 640) closeMenu(); });
 /* Loader: shown until the web fonts are in (at least 450 ms so it never flashes, at most 1.8 s so a
-   slow font never blocks the page). The page is already rendered underneath; the hero intro starts as it lifts. */
-document.body.insertAdjacentHTML("beforeend", `<div id="loader" aria-hidden="true"><span>${pixelCat(3)}${pixelCat(3, CAT_STEP)}</span></div>`);
+   slow font never blocks the page). Only on the first page of a visit: switching language or coming back
+   during the same session goes straight to the page. The page is already rendered underneath; the hero
+   intro (the Obelisk being drawn) also runs only on that first page. */
+const seen = (() => { try { const v = sessionStorage.getItem("rj-seen"); sessionStorage.setItem("rj-seen", "1"); return !!v; } catch { return false; } })();
+const fontsIn = document.fonts?.status === "loaded" && document.fonts.check?.('1em "Instrument Serif"');
+if (!seen && !fontsIn) document.body.insertAdjacentHTML("beforeend", `<div id="loader" aria-hidden="true"><span>${pixelCat(3)}${pixelCat(3, CAT_STEP)}</span></div>`);
 apply();
 addEventListener("hashchange",syncCase); syncCase();
 const t0 = performance.now();
 function lift() {
-  const l = $("#loader"); if (!l || l.classList.contains("out")) return;
-  document.documentElement.dataset.intro = ""; l.classList.add("out");
-  setTimeout(() => l.remove(), 400);
+  const l = $("#loader");
+  if (l) { if (l.classList.contains("out")) return; l.classList.add("out"); setTimeout(() => l.remove(), 400); }
+  else if (seen || "intro" in document.documentElement.dataset) return;
+  document.documentElement.dataset.intro = "";
   setTimeout(() => { delete document.documentElement.dataset.intro; }, 2400);
 }
 (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(lift, Math.max(0, 450 - (performance.now() - t0))));
-setTimeout(lift, 1800);
+if (seen || fontsIn) lift(); else setTimeout(lift, 1800);
 $('meta[name="theme-color"]').content = theme === "dark" ? "#00202f" : "#f4f6f7";
 </script>
 </body>

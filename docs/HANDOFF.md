@@ -2,7 +2,7 @@
 
 Documento para que otro agente (o Rocío) retome el trabajo sin el historial de la conversación. Actualizalo cada vez que cambie una decisión.
 
-Última actualización: 2026-12-18.
+Última actualización: 2026-12-21.
 
 ## Objetivo
 
@@ -13,7 +13,15 @@ Un portfolio personal bilingüe (EN/ES) para Rocío Jacob, Buenos Aires.
 
 ## Estado
 
-**Vista actualizado (2026-12-20, lo más reciente; publicado en `main` a pedido de Rocío).** Rocío mandó un paquete nuevo (`vista.json`, `vista.md`, imágenes) y el reporte en PDF de 24 páginas en español.
+**Auditoría de UX de la home (2026-12-21, lo más reciente; en la rama de trabajo, no publicado).** Se aplicaron los tres puntos de prioridad alta:
+
+- **Loader:** el gato aparece solo en la primera página de la visita (`sessionStorage` `rj-seen`). Al cambiar EN/ES o volver en la misma sesión se entra directo, sin loader ni dibujo del Obelisco.
+- **Salida de los casos:** cada diálogo termina con "Have something similar? Tell me about it →" / "¿Tenés algo parecido? Contámelo →" (`content.*.caseCta`, redactado por el agente: **falta el visto bueno de Rocío**). Cierra el caso, va a Contacto y deja el foco en "Escribime por mail". Se mide como `contact_click` con `method: case`.
+- **Cambio de tema:** antes solo el fondo tenía transición y el resto cambiaba de golpe. Ahora todo cambia junto, con un fundido de 0,28 s donde el navegador soporta View Transitions (se apaga con reducir movimiento).
+
+Pendientes de la misma auditoría (prioridad media/baja, sin hacer): flechas inconsistentes (↗ para un ancla interna, › en "Ver caso"), reglas de `animation-delay` del hero que no animan nada, "Ver proyectos ↓" desalineado 12 px en celular, el dock no marca nada en Escritos/Libros, "Menú ▾" apunta hacia abajo pero abre hacia arriba, links del encabezado chicos y del pie de 39 px de alto.
+
+**Vista actualizado (2026-12-20; publicado en `main` a pedido de Rocío).** Rocío mandó un paquete nuevo (`vista.json`, `vista.md`, imágenes) y el reporte en PDF de 24 páginas en español.
 
 - **Valores nuevos:** valor justo US$49,2 (antes 44,9), ponderado US$44,4 (−13 %), bear US$22,6, bull US$80,2, Brent implícito ≈US$72 (antes 74), retorno esperado 10,7 %, entrada ≈US$49. Fecha del análisis: 20-12-2026; la de publicación sigue en 18-12. El precio de referencia no cambió (US$51,16 al 16-12).
 - **Texto:** EN desde el `.md` nuevo (párrafo sobre el precio objetivo de Morgan Stanley, Brent 2027 en US$80, riesgo país de noviembre). En ES se usaron las ideas y cifras del PDF; la redacción sigue siendo del agente.
