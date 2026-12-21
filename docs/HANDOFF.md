@@ -19,7 +19,14 @@ Un portfolio personal bilingüe (EN/ES) para Rocío Jacob, Buenos Aires.
 - **Salida de los casos:** cada diálogo termina con "Have something similar? Tell me about it →" / "¿Tenés algo parecido? Contámelo →" (`content.*.caseCta`, redactado por el agente: **falta el visto bueno de Rocío**). Cierra el caso, va a Contacto y deja el foco en "Escribime por mail". Se mide como `contact_click` con `method: case`.
 - **Cambio de tema:** antes solo el fondo tenía transición y el resto cambiaba de golpe. Ahora todo cambia junto, con un fundido de 0,28 s donde el navegador soporta View Transitions (se apaga con reducir movimiento).
 
-Pendientes de la misma auditoría (prioridad media/baja, sin hacer): flechas inconsistentes (↗ para un ancla interna, › en "Ver caso"), reglas de `animation-delay` del hero que no animan nada, "Ver proyectos ↓" desalineado 12 px en celular, el dock no marca nada en Escritos/Libros, "Menú ▾" apunta hacia abajo pero abre hacia arriba, links del encabezado chicos y del pie de 39 px de alto.
+Segunda tanda, también aplicada:
+
+- **Flechas:** ↗ solo para lo que sale del sitio (mail, LinkedIn, PDF). "Contame tu proyecto ↓" (antes ↗) y "Ver caso →" (antes ›).
+- **Entrada del hero:** el título, la bajada, los botones y las tarjetas suben 10 px desde opacidad 0,4, escalonados, solo en la primera página de la visita. Nunca quedan invisibles.
+- **"Ver proyectos ↓"** sin padding lateral: alineado con la columna; en celular ahora entra en la misma línea que el botón.
+- **Dock:** queda marcada la última sección alcanzada (Sobre mí sigue marcada en Escritos y Libros; al final de la página, Contacto).
+- **Menú en celular:** la flecha apunta hacia arriba (▴) y gira al abrirse.
+- **Links del encabezado** a 13 px y en tinta; **links del pie** de 45 px de alto.
 
 **Vista actualizado (2026-12-20; publicado en `main` a pedido de Rocío).** Rocío mandó un paquete nuevo (`vista.json`, `vista.md`, imágenes) y el reporte en PDF de 24 páginas en español.
 

@@ -51,7 +51,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .s{font-size:.875rem;color:var(--soft)}
 .hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:76px}
 .hd .me{font-weight:600;text-decoration:none;padding:10px 0;letter-spacing:-.01em}
-.hd .k a{text-decoration:none;padding:12px 0;margin-left:18px}
+.hd .k a{text-decoration:none;padding:12px 0;margin-left:18px;font-size:.8125rem;color:var(--ink)}
 .dock{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:2px;padding:5px;background:var(--ink);border-radius:14px;max-width:calc(100vw - 16px);box-shadow:0 10px 30px -12px rgba(0,48,73,.55)}
 .dock a{color:var(--bg);text-decoration:none;font-size:.875rem;width:96px;padding:10px 0;text-align:center;border-radius:10px;white-space:nowrap;transition:background .2s}
 .dock a:hover{color:var(--bg);background:color-mix(in srgb,var(--bg) 16%,transparent)}
@@ -96,7 +96,7 @@ h1 span{color:var(--acc);font-style:italic}
 .city .guide{stroke:var(--acc);stroke-width:.65;opacity:.85}.city .axis{stroke-dasharray:8 5 1 5;stroke-width:.5;opacity:.5}
 .city .wash{fill:var(--acc);fill-opacity:.07;stroke:none}
 .city text{font:400 8px var(--mono);letter-spacing:.12em;fill:var(--soft);stroke:none}
-.case-sketch{max-width:180px;margin:12px auto 20px}.work-link{padding:12px;color:var(--blue);font-weight:500}.picks{margin-top:clamp(64px,8vw,112px)}
+.case-sketch{max-width:180px;margin:12px auto 20px}.work-link{padding:12px 0;color:var(--blue);font-weight:500}.hero .cta{column-gap:24px}.picks{margin-top:clamp(64px,8vw,112px)}
 .ticket-scan,.dispatch{opacity:0}.dispatch{fill:var(--blue)}.ticket-scan{stroke-width:2}
 .picks>h2{font:500 1.125rem/1.4 var(--txt);letter-spacing:-.02em;margin:0 0 24px}
 .pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -223,7 +223,7 @@ h3.sub{margin:40px 0 0;font:500 1rem/1.5 var(--txt);letter-spacing:0;color:var(-
 .end .big span{color:var(--acc)}
 .end a.m{font-weight:500;overflow-wrap:anywhere;text-decoration-color:var(--acc);text-decoration-thickness:2px}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:22px 0 20px}
-footer a{margin-left:22px;display:inline-block;padding:10px 0}footer a:first-child{margin-left:0}
+footer a{margin-left:22px;display:inline-block;padding:13px 0}footer a:first-child{margin-left:0}
 @media(max-width:860px){
   .hero{grid-template-columns:minmax(0,1fr)}.hero h1{hyphens:auto;overflow-wrap:anywhere}.fig{justify-self:center;max-width:340px;margin-top:0;display:flex;align-items:center;gap:16px}
   .fig .sk{width:50%;height:190px;flex:none}.note{position:static;width:auto;min-width:0;flex:1}.note svg{display:none}
@@ -280,6 +280,7 @@ footer a{margin-left:22px;display:inline-block;padding:10px 0}footer a:first-chi
   .dock.open .lks{display:flex}
   .dock .lks a{width:auto;padding:13px 16px;font-size:1rem;text-align:left;border-radius:10px}
   .dock.open .cat{visibility:hidden}
+  .dock .caret{transition:transform .2s}.dock.open .caret{transform:rotate(180deg)}
 }
 @media(max-width:360px){.dock .mn{width:112px;padding:0 12px}.dock .lg button{width:36px}}
 @media(max-width:480px){.c4{grid-template-columns:1fr}dl.f{grid-template-columns:1fr}dl.f dt{border:0;padding-bottom:0}dl.f dd{padding-top:2px}}
@@ -300,6 +301,7 @@ footer a{margin-left:22px;display:inline-block;padding:10px 0}footer a:first-chi
   @keyframes send-record{0%,100%{opacity:0}12%{opacity:1}72%{transform:translate(144px,0);opacity:1}100%{transform:translate(144px,23px)}}
   /* first load only: the hero settles in and the croquis is drawn from left to right */
   .case-sketch{animation:unfold .22s var(--ease)}
+  [data-intro] :is(.hero h1,.today,.hero .cta,.pick){animation:settle .6s var(--ease) both}
   [data-intro] .today{animation-delay:.08s}[data-intro] .hero .cta{animation-delay:.16s}
   [data-intro] .hero .sk{animation:draw 1.2s .2s var(--ease) both}[data-intro] .note{animation:settle .7s 1.1s var(--ease) both}
   html{scroll-behavior:smooth}
@@ -1052,7 +1054,7 @@ const track = (event, parameters = {}) => {
 const COPY_ICON = '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>', CHECK_ICON = '<path d="M5 12.5l4.5 4.5L19 7.5"/>';
 const setCopy = (b, done) => { $("span", b).textContent = done ? T().copied : T().copy; $("svg", b).innerHTML = done ? CHECK_ICON : COPY_ICON; };
 const themeIcon = () => theme === "dark" ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>' : '<path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z"/>';
-const dockMarkup = t => `<nav class="dock" aria-label="${esc(t.menu)}"><span class="cat" id="cat" aria-hidden="true">${pixelCat(2)}${pixelCat(2, CAT_STEP)}</span><button type="button" class="mn" data-menu aria-expanded="false" aria-controls="dlinks"><span id="mlabel">${t.menu}</span><span aria-hidden="true">▾</span></button><span class="lks" id="dlinks">${DOCK.map(([id, k]) => `<a href="#${id}" data-sec="${id}">${t.nav[k]}</a>`).join("")}</span><i aria-hidden="true"></i>
+const dockMarkup = t => `<nav class="dock" aria-label="${esc(t.menu)}"><span class="cat" id="cat" aria-hidden="true">${pixelCat(2)}${pixelCat(2, CAT_STEP)}</span><button type="button" class="mn" data-menu aria-expanded="false" aria-controls="dlinks"><span id="mlabel">${t.menu}</span><span class="caret" aria-hidden="true">▴</span></button><span class="lks" id="dlinks">${DOCK.map(([id, k]) => `<a href="#${id}" data-sec="${id}">${t.nav[k]}</a>`).join("")}</span><i aria-hidden="true"></i>
   <button type="button" data-theme-btn aria-label="${esc(t.themeLabel)}" aria-pressed="${theme === "dark"}"><svg viewBox="0 0 24 24" aria-hidden="true">${themeIcon()}</svg></button>
   ${languageControl(t)}</nav>`;
 function languageControl(t) {
@@ -1118,12 +1120,12 @@ function render(t) {
     <div>
       <h1>${h1}</h1>
       <p class="today">${t.heroIntro}</p>
-      <div class="cta"><a class="btn" href="#contact">${t.cta} ↗</a><a class="work-link" href="#work">${t.seeWork} ↓</a></div>
+      <div class="cta"><a class="btn" href="#contact">${t.cta} ↓</a><a class="work-link" href="#work">${t.seeWork} ↓</a></div>
     </div>
     <figure class="fig">${obelisk(t.j.opts[0].alt)}<p class="note"><svg viewBox="0 0 74 40" aria-hidden="true"><path d="M70 6C52 4 30 10 14 30"/><path d="M12 18l1 13 13-3"/></svg>${t.a.notes.here}</p></figure>
   </div>
 
-  <div id="work"><section class="picks" data-track-view="section_view" data-track-id="work"><h2>${t.talk.work}</h2><div class="pk">${main.map((c, i) => { const f = t.featured[c.code]; return `<a class="pick" href="#${fid(c)}" aria-haspopup="dialog" aria-controls="${fid(c)}" data-case="${c.code}" data-track-event="select_content" data-track-content-type="project" data-track-content-id="${c.code}"><span class="pic">${SKETCH[c.code]()}</span><span class="tx"><span class="k">${c.org} · ${c.when}</span><b>${f.title}</b><span class="sum">${f.summary}</span><span class="met"><span class="n">${f.number}</span>${f.label}</span><span class="go">${t.viewCase} ›</span></span></a>`; }).join("")}
+  <div id="work"><section class="picks" data-track-view="section_view" data-track-id="work"><h2>${t.talk.work}</h2><div class="pk">${main.map((c, i) => { const f = t.featured[c.code]; return `<a class="pick" href="#${fid(c)}" aria-haspopup="dialog" aria-controls="${fid(c)}" data-case="${c.code}" data-track-event="select_content" data-track-content-type="project" data-track-content-id="${c.code}"><span class="pic">${SKETCH[c.code]()}</span><span class="tx"><span class="k">${c.org} · ${c.when}</span><b>${f.title}</b><span class="sum">${f.summary}</span><span class="met"><span class="n">${f.number}</span>${f.label}</span><span class="go">${t.viewCase} →</span></span></a>`; }).join("")}
     </div></section>
     ${main.map(c => { const f = t.featured[c.code]; return `<dialog class="case" id="${fid(c)}" aria-labelledby="${fid(c)}-t" data-track-view="project_view" data-track-id="${c.code}"><button type="button" class="x-close" data-close aria-label="${esc(t.close)}">×</button><span class="k">${c.org} · ${c.when}</span><h3 id="${fid(c)}-t">${f.title}</h3><div class="case-sketch">${SKETCH[c.code]()}</div>${t.stories[c.code].map(paragraph => `<p>${paragraph}</p>`).join("")}${c.img ? `<img class="shot" src="${c.img}" alt="${esc(c.name)}" loading="lazy">` : ""}<dl class="f"><dt>${t.fact.role}</dt><dd>${c.role}</dd><dt>${t.fact.stack}</dt><dd>${c.tags.join(", ")}</dd></dl><a class="case-cta" href="#contact" data-to-contact data-track-event="contact_click" data-track-method="case" data-track-location="${c.code}">${t.caseCta}&nbsp;→</a></dialog>`; }).join("")}
     <details class="fold related reading" id="more-work"><summary><h3>${t.moreWork}</h3><span class="x" aria-hidden="true">+</span></summary><div class="b">${rest.map(c => `<h4>${c.name}</h4><p class="s">${c.org} · ${c.role} · ${c.when}</p><p>${caseBody(c)}</p>`).join("")}</div></details>
@@ -1193,7 +1195,8 @@ function walk() {
 let lastY = 0;
 function spy() {
   const readingLine = innerHeight * .35;
-  const current = DOCK.find(([id]) => { const r = $("#" + id).getBoundingClientRect(); return r.top <= readingLine && r.bottom > readingLine; });
+  const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+  const current = atEnd ? DOCK[DOCK.length - 1] : [...DOCK].reverse().find(([id]) => $("#" + id).getBoundingClientRect().top <= readingLine);
   $$(".dock a[data-sec]").forEach(a => { if (a.dataset.sec === current?.[0]) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
 }
 document.addEventListener("click", e => {
