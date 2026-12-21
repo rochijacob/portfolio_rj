@@ -13,7 +13,7 @@ Un portfolio personal bilingüe (EN/ES) para Rocío Jacob, Buenos Aires.
 
 ## Estado
 
-**Auditoría de UX de la home (2026-12-21, lo más reciente; en la rama de trabajo, no publicado).** Se aplicaron los tres puntos de prioridad alta:
+**Auditoría de UX de la home (2026-12-21, lo más reciente; publicado en `main` a pedido de Rocío).** Se aplicaron los tres puntos de prioridad alta:
 
 - **Loader:** el gato aparece solo en la primera página de la visita (`sessionStorage` `rj-seen`). Al cambiar EN/ES o volver en la misma sesión se entra directo, sin loader ni dibujo del Obelisco.
 - **Salida de los casos:** cada diálogo termina con "Have something similar? Tell me about it →" / "¿Tenés algo parecido? Contámelo →" (`content.*.caseCta`, redactado por el agente: **falta el visto bueno de Rocío**). Cierra el caso, va a Contacto y deja el foco en "Escribime por mail". Se mide como `contact_click` con `method: case`.
