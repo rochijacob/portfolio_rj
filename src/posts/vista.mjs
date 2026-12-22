@@ -59,7 +59,7 @@ export default {
     sector: 'Energy · Oil & gas exploration and production', analysis: 'Analysis date',
     rating: 'Avoid', conviction: 'Low conviction', horizon: '3–5 year horizon',
     pdf: 'Full report (PDF, 24 pages, in Spanish)', substack: 'Read on Substack',
-    m: { fair: 'Fair value', weighted: 'Weighted', last: 'Last close', reference: 'Analysed at', upside: 'Upside', upsideNote: 'Weighted value vs. last close' },
+    m: { fair: 'Fair value', weighted: 'Weighted', last: 'Last close', reference: 'Analyzed at', upside: 'Upside', upsideNote: 'Weighted value vs. last close' },
     sections: [
       { h: 'What it does', body: [
         'Vista Energy pumps shale oil from Vaca Muerta, in Argentina’s Neuquén basin. Oil is 96% of its revenue, and about 60% of what it sells is exported. Founded in 2017 by Miguel Galuccio (a former YPF CEO, still Chairman and CEO with 6.7% of the shares), it is now Argentina’s largest independent oil producer and its largest oil exporter.',
@@ -130,7 +130,7 @@ export default {
     subscribe: { h: 'Want to know when I update my analysis of Vista?', cta: 'Subscribe for free' },
     updates: { h: 'Updates', none: 'No updates yet.' },
     disclaimer: 'Educational content. Not investment advice. Investing involves risk, including the loss of capital. The last close updates automatically every weekday; the analysis does not.',
-    home: 'Rocío Jacob', back: 'Back to home', writing: 'Writing'
+    home: 'Rocío Jacob', updated: 'Updated', back: 'Back to home', writing: 'Writing'
   },
   es: {
     seo: {
@@ -214,6 +214,6 @@ export default {
     subscribe: { h: '¿Querés enterarte cuando actualice mi análisis de Vista?', cta: 'Suscribite gratis' },
     updates: { h: 'Actualizaciones', none: 'Todavía no hay actualizaciones.' },
     disclaimer: 'Contenido educativo. No es asesoramiento financiero. Invertir implica riesgos, incluida la pérdida del capital. El último cierre se actualiza solo cada día hábil; el análisis, no.',
-    home: 'Rocío Jacob', back: 'Volver al inicio', writing: 'Escritos'
+    home: 'Rocío Jacob', updated: 'Actualizado', back: 'Volver al inicio', writing: 'Escritos'
   }
 };

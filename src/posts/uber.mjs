@@ -48,7 +48,7 @@ export default {
     dek: 'The stock fell 33% in a year. At US$60.55 the market prices in about 3% annual revenue growth, against 17.8% over the last three years.',
     sector: 'Industrials · Transportation (platforms)', analysis: 'Analysis date',
     rating: 'Buy', conviction: 'Medium conviction', horizon: '3–5 year horizon',
-    m: { fair: 'Fair value', weighted: 'Weighted', last: 'Last close', reference: 'Analysed at', upside: 'Upside', upsideNote: 'Weighted value vs. last close' },
+    m: { fair: 'Fair value', weighted: 'Weighted', last: 'Last close', reference: 'Analyzed at', upside: 'Upside', upsideNote: 'Weighted value vs. last close' },
     pdf: 'Full report (PDF, 22 pages, in Spanish)', substack: 'Read on Substack',
     box: 'This is the short version of a 22-page report. Each figure comes from S&P Capital IQ, Uber’s filings or my own model; the PDF has the tables, the sources and the full DCF.',
     sections: [
@@ -105,7 +105,7 @@ export default {
     subscribe: { h: 'Want to know when I update my analysis of Uber?', cta: 'Subscribe for free' },
     updates: { h: 'Updates', none: 'No updates yet.' },
     disclaimer: 'Educational content. Not investment advice. Investing involves risk, including the loss of capital. The last close updates automatically every weekday; the analysis does not.',
-    home: 'Rocío Jacob', back: 'Back to home', writing: 'Writing', published: 'Published'
+    home: 'Rocío Jacob', back: 'Back to home', writing: 'Writing', published: 'Published', updated: 'Updated'
   },
   es: {
     seo: {
@@ -115,7 +115,7 @@ export default {
     },
     kicker: 'Análisis de acciones', title: 'El mercado cotiza a Uber como si ', titleAccent: 'dejara de crecer',
     dek: 'La acción cayó 33% en un año. A US$60,55 el precio supone que los ingresos crecen ≈3% anual, contra 17,8% en los últimos tres años.',
-    sector: 'Industrials · Transporte (plataformas)', analysis: 'Fecha del análisis',
+    sector: 'Industria · Transporte (plataformas)', analysis: 'Fecha del análisis',
     rating: 'Comprar', conviction: 'Convicción media', horizon: 'Horizonte de 3 a 5 años',
     m: { fair: 'Valor justo', weighted: 'Ponderado', last: 'Último cierre', reference: 'Analizada a', upside: 'Potencial', upsideNote: 'Valor ponderado vs. último cierre' },
     pdf: 'Reporte completo (PDF, 22 páginas)', substack: 'Leer en Substack',
@@ -174,6 +174,6 @@ export default {
     subscribe: { h: '¿Querés enterarte cuando actualice mi análisis de Uber?', cta: 'Suscribite gratis' },
     updates: { h: 'Actualizaciones', none: 'Todavía no hay actualizaciones.' },
     disclaimer: 'Contenido educativo. No es asesoramiento financiero. Invertir implica riesgos, incluida la pérdida del capital. El último cierre se actualiza solo cada día hábil; el análisis, no.',
-    home: 'Rocío Jacob', back: 'Volver al inicio', writing: 'Escritos', published: 'Publicado'
+    home: 'Rocío Jacob', back: 'Volver al inicio', writing: 'Escritos', published: 'Publicado', updated: 'Actualizado'
   }
 };

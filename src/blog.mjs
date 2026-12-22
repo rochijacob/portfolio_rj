@@ -184,7 +184,7 @@ function body(post, lang) {
 <main id="post" class="w">
 <article>
   <div class="top">
-    <p class="k"><a href="${home}#writing">${esc(t.writing)}</a> · ${esc(t.kicker)} · <time datetime="${d.publishedDate}">${date(d.publishedDate, lang, 'long')}</time></p>
+    <p class="k"><a href="${home}#writing">${esc(t.writing)}</a> · ${esc(t.kicker)} · <time datetime="${d.publishedDate}">${date(d.publishedDate, lang, 'long')}</time>${updates[0]?.date > d.publishedDate ? ` · ${esc(t.updated)}: <time datetime="${updates[0].date}">${date(updates[0].date, lang, 'long')}</time>` : ''}</p>
     <h1>${esc(t.title)}<span>${esc(t.titleAccent)}</span></h1>
     <p class="dek">${esc(t.dek)}</p>
     <p class="meta"><span class="tick">${d.exchange}: ${d.ticker}</span><span>${esc(t.sector)}</span><span>${esc(t.analysis)}: ${date(d.analysisDate, lang, 'long')}</span></p>

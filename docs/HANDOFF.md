@@ -2,7 +2,7 @@
 
 Documento para que otro agente (o Rocío) retome el trabajo sin el historial de la conversación. Actualizalo cada vez que cambie una decisión.
 
-Última actualización: 2026-12-21.
+Última actualización: 2026-12-22.
 
 ## Objetivo
 
@@ -13,9 +13,17 @@ Un portfolio personal bilingüe (EN/ES) para Rocío Jacob, Buenos Aires.
 
 ## Estado
 
-**Auditoría de UX de la home (2026-12-21, lo más reciente; publicado en `main` a pedido de Rocío).** Se aplicaron los tres puntos de prioridad alta:
+**Segunda revisión: aire, navegación y textos (2026-12-22, lo más reciente; en la rama de trabajo, no publicado).**
 
-- **Loader:** el gato aparece solo en la primera página de la visita (`sessionStorage` `rj-seen`). Al cambiar EN/ES o volver en la misma sesión se entra directo, sin loader ni dibujo del Obelisco.
+- **Diseño:** "Trabajo" en el dock deja aire arriba del título; organización y fechas de las tarjetas van en dos renglones para que los títulos queden alineados; pie alineado; "Experiencia y formación" más chico que "Sobre mí"; sin "/" suelta en Servicios (celular). Los lomos muestran el autor completo en escritorio; en celular solo el título (el autor aparece al tocar).
+- **Carga:** desde la segunda página de la visita no hay loader; la clase `hold` retiene el primer pintado hasta tener las fuentes (máximo 400 ms) para que el titular no salte.
+- **Textos (redacción del agente, falta el visto bueno de Rocío):** "Armo la herramienta..." en el hero; "soy ayudante de cátedra" / "tutorial instructor" en lugar de "doy clases" / "I teach"; la sección Libros pasa a "Fuera del trabajo" / "Off the clock", con "Libros" como subtítulo. "con Scrum y Jira" también en ES. **Inglés: ortografía estadounidense.**
+- **Posts:** "Industria" en Uber ES; si hay actualizaciones posteriores a la publicación, el encabezado muestra "Actualizado: fecha".
+- **Falta que Rocío decida:** (1) anonimización: el caso "Una universidad · Abr 2026 – presente" se deduce por la fecha idéntica en Experiencia (igual con la consultora y Accenture); propuesta: sacar las fechas de los casos. (2) "100+ trabajos por entrega" (ES) no equivale a "projects per cycle" (EN): confirmar el dato.
+
+**Auditoría de UX de la home (2026-12-21; publicado en `main` a pedido de Rocío).** Se aplicaron los tres puntos de prioridad alta:
+
+- **Loader:** el gato aparece solo en la primera página de la visita (`sessionStorage` `rj-seen`). Al recargar o volver desde un post en la misma sesión se entra directo, sin loader ni dibujo del Obelisco. (El cambio EN/ES ya era en la misma página, sin recarga: nunca mostró el loader si hay JS.)
 - **Salida de los casos:** cada diálogo termina con "Have something similar? Tell me about it →" / "¿Tenés algo parecido? Contámelo →" (`content.*.caseCta`, redactado por el agente: **falta el visto bueno de Rocío**). Cierra el caso, va a Contacto y deja el foco en "Escribime por mail". Se mide como `contact_click` con `method: case`.
 - **Cambio de tema:** antes solo el fondo tenía transición y el resto cambiaba de golpe. Ahora todo cambia junto, con un fundido de 0,28 s donde el navegador soporta View Transitions (se apaga con reducir movimiento).
 

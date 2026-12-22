@@ -98,6 +98,7 @@ h1 span{color:var(--acc);font-style:italic}
 .city text{font:400 8px var(--mono);letter-spacing:.12em;fill:var(--soft);stroke:none}
 .case-sketch{max-width:180px;margin:12px auto 20px}.work-link{padding:12px 0;color:var(--blue);font-weight:500}.hero .cta{column-gap:24px}.picks{margin-top:clamp(64px,8vw,112px)}
 .ticket-scan,.dispatch{opacity:0}.dispatch{fill:var(--blue)}.ticket-scan{stroke-width:2}
+#work{scroll-margin-top:clamp(72px,8vw,112px)}
 .picks>h2{font:500 1.125rem/1.4 var(--txt);letter-spacing:-.02em;margin:0 0 24px}
 .pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .pick{display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--hair);border-radius:10px;overflow:hidden;background:var(--bg)}
@@ -184,7 +185,7 @@ h3.sub{margin:40px 0 0;font:500 1rem/1.5 var(--txt);letter-spacing:0;color:var(-
 .steps li>.k{grid-row:1/3}.steps li>.s{grid-column:2}
 .steps b{font-weight:500;line-height:1.4}
 .experience{margin-top:56px}
-.experience h3{margin-bottom:8px}
+.experience h3{margin-bottom:8px;font-size:1.0625rem;letter-spacing:-.01em}
 .experience h4{font:400 .75rem/1.6 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--soft);margin:32px 0 4px}
 .xp{list-style:none;margin:0;padding:0}
 .xp li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:2px 24px;padding:14px 0;border-top:1px solid var(--hair)}
@@ -207,6 +208,8 @@ h3.sub{margin:40px 0 0;font:500 1rem/1.5 var(--txt);letter-spacing:0;color:var(-
 @keyframes shim{to{background-position:-150% 0}}
 .portrait img{opacity:0;transition:opacity .4s}.portrait.ok img{opacity:1}
 /* Loader: the pixel panther walks in place while fonts arrive, then the page fades in already settled. */
+/* Later pages of a visit have no loader: hold the first paint (400 ms at most) so the headline does not reflow. */
+.hold #app{visibility:hidden}
 #loader{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:var(--bg) radial-gradient(circle,var(--dot) 1.1px,transparent 1.3px) 0 0/22px 22px;pointer-events:none;transition:opacity .35s}
 #loader.out{opacity:0}
 #loader span{line-height:0;position:relative}
@@ -215,6 +218,7 @@ h3.sub{margin:40px 0 0;font:500 1rem/1.5 var(--txt);letter-spacing:0;color:var(-
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .off{color:var(--soft)}
 .spcap{font-size:.875rem;color:var(--soft)}
+#books .spn span{gap:9px}
 #books .spines{max-width:500px;gap:5px;overflow:visible;padding:26px 8px 8px;zoom:1}
 #books .spn{flex-shrink:1;min-width:24px}
 .copy-status{min-height:1.5em;line-height:1.5;max-width:56ch;font-size:.875rem;color:var(--soft);margin:0 0 12px}
@@ -222,7 +226,7 @@ h3.sub{margin:40px 0 0;font:500 1rem/1.5 var(--txt);letter-spacing:0;color:var(-
 .end .big{font:400 clamp(2.2rem,1.4rem + 3.2vw,3.8rem)/1.04 var(--serif);letter-spacing:-.01em;margin:0 0 .7em;max-width:22ch;text-wrap:balance}
 .end .big span{color:var(--acc)}
 .end a.m{font-weight:500;overflow-wrap:anywhere;text-decoration-color:var(--acc);text-decoration-thickness:2px}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:22px 0 20px}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:22px 0 20px}
 footer a{margin-left:22px;display:inline-block;padding:13px 0}footer a:first-child{margin-left:0}
 @media(max-width:860px){
   .hero{grid-template-columns:minmax(0,1fr)}.hero h1{hyphens:auto;overflow-wrap:anywhere}.fig{justify-self:center;max-width:340px;margin-top:0;display:flex;align-items:center;gap:16px}
@@ -265,11 +269,14 @@ footer a{margin-left:22px;display:inline-block;padding:13px 0}footer a:first-chi
   .xp li{grid-template-columns:1fr}.xp .k{text-align:left;grid-row:1}
   .steps li{grid-template-columns:24px minmax(0,1fr);gap:4px 12px}.steps li>.k{grid-row:1/3}.steps li>.s{grid-column:2}
   .cols{gap:36px 24px}
+  /* the author does not fit on the smaller spines; the caption gives it on tap */
+  #books .spn em{display:none}
   #books .spines{gap:2px}
+  .svc-facts{flex-direction:column}.svc-facts li+li::before{content:none}
   #books .spn{height:calc(var(--book-height) * .8)!important;font-size:calc(var(--book-font) * .8)!important;padding:10px 0}
   .tags li{padding:7px 11px}
   .end{padding:88px 0 64px}
-  footer{flex-direction:column;gap:2px}footer a{margin:0 18px 0 0}
+  footer{flex-direction:column;align-items:flex-start;gap:2px}footer a{margin:0 18px 0 0}
 }
 @media(max-width:640px){
   .dock{padding:6px;gap:4px}
@@ -422,7 +429,7 @@ function render(t) {
     <figure class="fig">${obelisk(t.j.opts[0].alt)}<p class="note"><svg viewBox="0 0 74 40" aria-hidden="true"><path d="M70 6C52 4 30 10 14 30"/><path d="M12 18l1 13 13-3"/></svg>${t.a.notes.here}</p></figure>
   </div>
 
-  <div id="work"><section class="picks" data-track-view="section_view" data-track-id="work"><h2>${t.talk.work}</h2><div class="pk">${main.map((c, i) => { const f = t.featured[c.code]; return `<a class="pick" href="#${fid(c)}" aria-haspopup="dialog" aria-controls="${fid(c)}" data-case="${c.code}" data-track-event="select_content" data-track-content-type="project" data-track-content-id="${c.code}"><span class="pic">${SKETCH[c.code]()}</span><span class="tx"><span class="k">${c.org} · ${c.when}</span><b>${f.title}</b><span class="sum">${f.summary}</span><span class="met"><span class="n">${f.number}</span>${f.label}</span><span class="go">${t.viewCase} →</span></span></a>`; }).join("")}
+  <div id="work"><section class="picks" data-track-view="section_view" data-track-id="work"><h2>${t.talk.work}</h2><div class="pk">${main.map((c, i) => { const f = t.featured[c.code]; return `<a class="pick" href="#${fid(c)}" aria-haspopup="dialog" aria-controls="${fid(c)}" data-case="${c.code}" data-track-event="select_content" data-track-content-type="project" data-track-content-id="${c.code}"><span class="pic">${SKETCH[c.code]()}</span><span class="tx"><span class="k">${c.org}<br>${c.when}</span><b>${f.title}</b><span class="sum">${f.summary}</span><span class="met"><span class="n">${f.number}</span>${f.label}</span><span class="go">${t.viewCase} →</span></span></a>`; }).join("")}
     </div></section>
     ${main.map(c => { const f = t.featured[c.code]; return `<dialog class="case" id="${fid(c)}" aria-labelledby="${fid(c)}-t" data-track-view="project_view" data-track-id="${c.code}"><button type="button" class="x-close" data-close aria-label="${esc(t.close)}">×</button><span class="k">${c.org} · ${c.when}</span><h3 id="${fid(c)}-t">${f.title}</h3><div class="case-sketch">${SKETCH[c.code]()}</div>${t.stories[c.code].map(paragraph => `<p>${paragraph}</p>`).join("")}${c.img ? `<img class="shot" src="${c.img}" alt="${esc(c.name)}" loading="lazy">` : ""}<dl class="f"><dt>${t.fact.role}</dt><dd>${c.role}</dd><dt>${t.fact.stack}</dt><dd>${c.tags.join(", ")}</dd></dl><a class="case-cta" href="#contact" data-to-contact data-track-event="contact_click" data-track-method="case" data-track-location="${c.code}">${t.caseCta}&nbsp;→</a></dialog>`; }).join("")}
     <details class="fold related reading" id="more-work"><summary><h3>${t.moreWork}</h3><span class="x" aria-hidden="true">+</span></summary><div class="b">${rest.map(c => `<h4>${c.name}</h4><p class="s">${c.org} · ${c.role} · ${c.when}</p><p>${caseBody(c)}</p>`).join("")}</div></details>
@@ -436,7 +443,7 @@ function render(t) {
 
   ${sec("writing", t.h.writing, `<p>${t.writingIntro}</p><ul class="xp posts">${content.writing.map(w => `<li><span><a href="${w.url[lang]}"><b>${w.title[lang]}</b></a><span class="s">${w.dek[lang]}</span></span><span class="k">${fmtDate(w.date)}</span></li>`).join("")}</ul>`)}
 
-  ${sec("books", t.h.books, `${offClock()}${bookShelf()}`)}
+  ${sec("books", t.off.t, `<p class="off"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${t.off.p}</p><h3 class="sub">${t.h.books}</h3>${bookShelf()}`)}
 
   <section class="end" id="contact" data-track-view="section_view" data-track-id="contact">
     <h2 class="big">${t.gotMind}</h2>
@@ -592,13 +599,16 @@ addEventListener("scroll", () => {
 }, { passive: true });
 addEventListener("resize", () => { spy(); walk(); if (innerWidth > 640) closeMenu(); });
 /* Loader: shown until the web fonts are in (at least 450 ms so it never flashes, at most 1.8 s so a
-   slow font never blocks the page). Only on the first page of a visit: switching language or coming back
+   slow font never blocks the page). Only on the first page of a visit: reloading or coming back from a post
    during the same session goes straight to the page. The page is already rendered underneath; the hero
    intro (the Obelisk being drawn) also runs only on that first page. */
 const seen = (() => { try { const v = sessionStorage.getItem("rj-seen"); sessionStorage.setItem("rj-seen", "1"); return !!v; } catch { return false; } })();
 const fontsIn = document.fonts?.status === "loaded" && document.fonts.check?.('1em "Instrument Serif"');
 if (!seen && !fontsIn) document.body.insertAdjacentHTML("beforeend", `<div id="loader" aria-hidden="true"><span>${pixelCat(3)}${pixelCat(3, CAT_STEP)}</span></div>`);
+const release = () => document.documentElement.classList.remove("hold");
+if (seen) { document.documentElement.classList.add("hold"); setTimeout(release, 400); }
 apply();
+if (seen) (document.fonts?.load ? Promise.all([document.fonts.load('1em "Instrument Serif"'), document.fonts.load('italic 1em "Instrument Serif"'), document.fonts.load('1em Geist')]) : Promise.resolve()).then(release, release);
 addEventListener("hashchange",syncCase); syncCase();
 const t0 = performance.now();
 function lift() {

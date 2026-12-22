@@ -33,6 +33,8 @@ const root = path.join(__dirname, '..');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
       await page.locator(`[data-lang="${lang === 'es' ? 'en' : 'es'}"]`).click();
       await page.waitForURL(lang === 'es' ? /portfolio_rj\/(\?|$)/ : /es\.html/);
+      // With JS the address changes first and the text swaps inside a view transition, a frame or so later.
+      await page.locator(`html[lang="${lang === 'es' ? 'en' : 'es'}"]`).waitFor({ state: 'attached', timeout: 3000 });
       assert.equal(await page.locator('html').getAttribute('lang'), lang === 'es' ? 'en' : 'es');
       if (js) assert.ok(page.url().includes('utm_source=linkedin'));
       assert.deepEqual(errors, []);
