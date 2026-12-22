@@ -141,7 +141,7 @@ function render(t) {
     <div class="sh"><span class="m">${d.positionsSub}</span><h2>${d.positionsTitle}</h2></div>
     <div class="body tr">
       <div class="cols m"><span>${d.cols.position}</span><span>${d.cols.entry}</span><span>${d.cols.impact}</span><span></span></div>
-      ${t.cases.map((c, i) => `<details id="pos-${i}"><summary><span class="nm">${c.name}<small>${c.org} · ${c.role}</small></span><span class="w m">${c.when}</span><span class="up">▲ ${c.impact}</span><span class="pl" aria-hidden="true">+</span></summary><div class="x">${caseBody(c)}</div></details>`).join("")}
+      ${t.cases.map((c, i) => `<details id="pos-${i}"><summary><span class="nm">${c.name}<small>${c.org} · ${c.role}</small></span><span class="w m"></span><span class="up">▲ ${c.impact}</span><span class="pl" aria-hidden="true">+</span></summary><div class="x">${caseBody(c)}</div></details>`).join("")}
     </div>
   </section>
 

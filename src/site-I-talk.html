@@ -102,7 +102,7 @@ function render(t) {
 
   <section id="work">
     <h2>${k.work}</h2>
-    ${cases.map((c, i) => { const f = t.featured[c.code]; return `<details class="case" id="case-${i}"><summary><span class="n">${f.number}</span><h3>${f.title}</h3><span class="go"><span class="o">${k.more} +</span><span class="c">${k.less} −</span></span><p class="s">${f.summary} <span style="color:var(--acc)">${f.label}</span></p></summary><div class="x"><p>${c.body}</p><p>${c.role} · ${c.when}</p></div></details>`; }).join("")}
+    ${cases.map((c, i) => { const f = t.featured[c.code]; return `<details class="case" id="case-${i}"><summary><span class="n">${f.number}</span><h3>${f.title}</h3><span class="go"><span class="o">${k.more} +</span><span class="c">${k.less} −</span></span><p class="s">${f.summary} <span style="color:var(--acc)">${f.label}</span></p></summary><div class="x"><p>${c.body}</p><p>${c.role}</p></div></details>`; }).join("")}
   </section>
 
   <section>

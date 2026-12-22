@@ -129,7 +129,7 @@ function render(t) {
     <h2>${t.h.work}</h2>
     <div class="nums">${Object.values(F).map((f, i) => `<div><b>${f.number}${i === 0 ? ring : ""}</b><span>${f.label}</span></div>`).join("")}</div>
   </section>
-  <div>${t.cases.map(c => `<article class="case"><h3>${c.name}</h3><div class="lbl"><span>${c.org}</span><span>${c.role}</span><span>${c.when}</span><span class="res">${c.impact}</span></div><p>${c.body}</p></article>`).join("")}</div>
+  <div>${t.cases.map(c => `<article class="case"><h3>${c.name}</h3><div class="lbl"><span>${c.org}</span><span>${c.role}</span><span class="res">${c.impact}</span></div><p>${c.body}</p></article>`).join("")}</div>
 
   <section id="books" class="anch">${note(n.read, false, 170)}
     <div class="lbl">${t.nav.books}</div>
