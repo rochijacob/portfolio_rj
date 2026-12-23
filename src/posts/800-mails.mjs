@@ -1,8 +1,13 @@
 // Article (not equity research): just title, standfirst and sections; the first section has no heading.
 // ES is Rocío's text (2026-12-23) with the university anonymised; EN is the agent's translation.
+import figures from './800-mails-figures.mjs';
+
 export default {
   slug: '800-mails',
   kind: 'article',
+  figures,
+  // Where each drawing goes: [section, after paragraph], both from 0. Same in both languages.
+  place: { pile: [0, 2], route: [1, 6], week: [2, 6], turns: [3, 2] },
   data: { publishedDate: '2026-12-23', updates: [] },
   en: {
     seo: {"title": "Nobody needed to read those 800 emails", "description": "How we automated thesis submissions and defence scheduling at a university, and what could not be automated.", "ogAlt": "Nobody needed to read those 800 emails. An article by Rocío Jacob."},
@@ -13,6 +18,12 @@ export default {
     home: "Rocío Jacob",
     writing: "Writing",
     back: "Back to the portfolio",
+    charts: {
+      pile: {"title": "One envelope per email", "sub": "800 emails on the same day, and two people to read them.", "left": "800 emails", "right": "2 people"},
+      route: {"title": "Two routes to the same list", "sub": "The first was repeated for every email. The second starts from what was already stored.", "before": "Before: by hand, email by email", "after": "Now: once, at the end of the day", "beforeSteps": ["Open the email", "Find the thesis in the system", "Write it in the spreadsheet", "Work out who they wrote it with", "Work out who the mentor is"], "afterSteps": ["Take the data already gathered", "Group repeated theses", "Update the spreadsheet", "The team confirms the groups"]},
+      week: {"title": "How two calendars meet", "sub": "Illustrative example: one week with four slots a day.", "days": ["M", "T", "W", "T", "F"], "panels": ["1. The first replies", "2. The second replies", "3. Both agree"], "notes": ["Marks the ten slots that work.", "Sees the first one’s slots as dashed lines and marks their own.", "Four options are left to choose the date from."]},
+      turns: {"title": "Who does what", "sub": "The system moves the data. The team decides.", "team": "Team", "system": "System", "steps": ["Builds the thesis list and suggests the groups", "Confirms the groups, chooses the examiners and uploads the thesis", "Writes to both examiners and compares their slots", "Chooses the date from those that match", "Books the defence and notifies the students"]}
+    },
     sections: [
       { body: [
         "Think of the most repetitive task in your job. Have you ever asked whether it needed doing at all?",
@@ -70,6 +81,12 @@ export default {
     home: "Rocío Jacob",
     writing: "Escritos",
     back: "Volver al portfolio",
+    charts: {
+      pile: {"title": "Un sobre por cada mail", "sub": "800 mails el mismo día, y dos personas para leerlos.", "left": "800 mails", "right": "2 personas"},
+      route: {"title": "Dos caminos hacia la misma lista", "sub": "El primero se repetía con cada mail. El segundo parte de lo que ya estaba guardado.", "before": "Antes: a mano, mail por mail", "after": "Ahora: una vez, al final del día", "beforeSteps": ["Abrir el mail", "Buscar la tesis en el sistema", "Anotarla en el Excel", "Descubrir con quién la hizo", "Descubrir quién es el mentor"], "afterSteps": ["Tomar los datos ya reunidos", "Agrupar las tesis repetidas", "Actualizar el Excel", "El equipo confirma los grupos"]},
+      week: {"title": "Cómo se encuentran dos agendas", "sub": "Ejemplo ilustrativo: una semana con cuatro horarios por día.", "days": ["L", "M", "M", "J", "V"], "panels": ["1. Responde el primero", "2. Responde el segundo", "3. Los dos coinciden"], "notes": ["Marca los diez horarios que le sirven.", "Ve con línea punteada los del primero y marca los suyos.", "Quedan cuatro opciones para elegir la fecha."]},
+      turns: {"title": "Quién hace qué", "sub": "El sistema mueve los datos. El equipo decide.", "team": "Equipo", "system": "Sistema", "steps": ["Arma la lista de tesis y propone los grupos", "Confirma los grupos, elige los jurados y sube la tesis", "Escribe a los dos jurados y cruza sus horarios", "Elige la fecha entre las que coinciden", "Agenda la defensa y avisa a los alumnos"]}
+    },
     sections: [
       { body: [
         "Pensá en la tarea más repetitiva de tu trabajo. ¿Alguna vez te preguntaste si hacía falta?",

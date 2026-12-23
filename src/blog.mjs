@@ -158,6 +158,13 @@ function scenarioChart(post, t, lang) {
 
 function figure(key, post, t, lang) {
   const c = t.charts[key], def = post.data.charts?.[key];
+  if (post.figures) { // the post brings its own drawings
+    const alt = [c.title + '.', c.sub, ...(c.panels ? c.panels.map((p, i) => `${p}: ${c.notes[i]}`) : []),
+      ...(c.beforeSteps ? [`${c.before}: ${c.beforeSteps.join(', ')}.`, `${c.after}: ${c.afterSteps.join(', ')}.`] : []),
+      ...(c.steps ? c.steps.map((s, i) => `${i % 2 ? c.team : c.system}: ${s}.`) : [])].join(' ');
+    const art = both((W, cls, label) => { const { H, body } = post.figures[key]({ narrow: W < 500, text }, c); return svg(W, Math.ceil(H), label, body, cls); }, alt);
+    return `<figure class="chart"><figcaption><b>${esc(c.title)}</b><span>${esc(c.sub)}</span></figcaption>${art}</figure>`;
+  }
   const art = key === 'scenarios' ? scenarioChart(post, t, lang) : { series, hbar, scatter, vbar, line }[def.type](def, c, lang);
   return `<figure class="chart"><figcaption><b>${esc(c.title)}</b><span>${esc(c.sub)}</span></figcaption>${art}<p class="src">${esc(c.src)}</p></figure>`;
 }
@@ -182,6 +189,7 @@ const homeUrl = lang => (lang === 'es' ? '../es.html' : '../');
 /* A plain article: no rating, price or disclaimer. */
 function articleBody(post, lang) {
   const t = post[lang], d = post.data;
+  const figs = (i, j) => Object.entries(post.place || {}).filter(([, [s, p]]) => s === i && p === j).map(([k]) => figure(k, post, t, lang)).join('');
   return `${header(postHref(post), lang, t)}
 <main id="post" class="w">
 <article>
@@ -191,7 +199,7 @@ function articleBody(post, lang) {
     <p class="dek">${esc(t.dek)}</p>
   </div>
   <div class="prose">
-    ${t.sections.map(s => `<section>${s.h ? `<h2>${esc(s.h)}</h2>` : ''}${s.body.map(p => `<p>${esc(p)}</p>`).join('')}</section>`).join('')}
+    ${t.sections.map((s, i) => `<section>${s.h ? `<h2>${esc(s.h)}</h2>` : ''}${s.body.map((p, j) => `<p>${esc(p)}</p>` + figs(i, j)).join('')}</section>`).join('')}
     ${more(post, lang)}
     <p class="back"><a href="${homeUrl(lang)}">← ${esc(t.back)}</a></p>
   </div>
