@@ -13,9 +13,9 @@ Un portfolio personal bilingüe (EN/ES) para Rocío Jacob, Buenos Aires.
 
 ## Estado
 
-**Prueba de hero "antes y después" (2026-12-23, lo más reciente; SOLO en la rama de trabajo, no publicar sin que Rocío lo pida).** Para bajar el aspecto de plantilla, H estrena en la rama la variante C de `drafts/hero-variantes.html`: titular en Geist sin cursiva de color y, en lugar del Obelisco y la nota "mi base", un diagrama del caso de trabajos finales (`content.*.flow`, redacción del agente; falta el visto bueno y confirmar que el proceso es así). El skyline del pie queda. Para volver atrás, revertir el commit del hero. Las imágenes OG siguen mostrando el Obelisco y el titular anterior.
+**Hero (2026-12-23):** se probó en la rama la variante C ("antes y después", sin Obelisco) y **a Rocío no le gustó**; se revirtió. El hero sigue con el Obelisco y el titular en serif. Se mantiene ese diseño salvo que ella pida otro. El borrador queda en `drafts/hero-variantes.html`.
 
-**Segunda revisión: aire, navegación y textos (2026-12-22, publicado en `main` a pedido de Rocío).**
+**Segunda revisión: aire, navegación y textos (2026-12-22, lo más reciente; publicado en `main` a pedido de Rocío).**
 
 - **Diseño:** "Trabajo" en el dock deja aire arriba del título; organización y fechas de las tarjetas van en dos renglones para que los títulos queden alineados; pie alineado; "Experiencia y formación" más chico que "Sobre mí"; sin "/" suelta en Servicios (celular). Los lomos muestran el autor completo en escritorio; en celular solo el título (el autor aparece al tocar).
 - **Carga:** desde la segunda página de la visita no hay loader; la clase `hold` retiene el primer pintado hasta tener las fuentes (máximo 400 ms) para que el titular no salte.
