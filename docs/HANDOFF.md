@@ -45,7 +45,7 @@ Segunda tanda, también aplicada:
 - **Primera entrada en "Actualizaciones"** (EN y ES), desde `updates` del JSON. El `dateModified` del JSON-LD toma esa fecha.
 - **PDF:** `blog/vista/vista-research.pdf`, con botón "Reporte completo (PDF, 24 páginas)". Substack sigue vacío en el paquete: sin botón ni bloque de suscripción hasta que haya link.
 
-**Dibujos en el artículo de los mails (2026-12-23, sin publicar: en `claude/confident-maxwell-93zoqa`, esperan el visto bueno de Rocío).** Cuatro SVG a pedido de ella: 800 sobres y dos personas, el antes y el ahora, cómo coinciden dos agendas (rotulado "ejemplo ilustrativo") y quién hace qué. Se dibujan en `src/posts/800-mails-figures.mjs` (`figures` en el post) y se ubican con `place`; los textos están en `charts` de cada idioma. No usan cifras que no estén en la nota.
+**Dibujos en el artículo de los mails (2026-12-23; publicado en `main` a pedido de Rocío).** Cuatro SVG a pedido de ella: 800 sobres y dos personas, el antes y el ahora, cómo coinciden dos agendas (rotulado "ejemplo ilustrativo") y quién hace qué. Se dibujan en `src/posts/800-mails-figures.mjs` (`figures` en el post) y se ubican con `place`; los textos están en `charts` de cada idioma. No usan cifras que no estén en la nota.
 
 **Índice de Escritos (2026-12-23; publicado en `main` a pedido de Rocío).** `blog/` (EN) y `blog/es.html` (ES), generados desde `POSTS` por `src/blog.mjs`, en el sitemap. Cada nota termina con "Más escritos" y la home enlaza al índice. Los textos del índice son del agente, a revisar. Pendiente de Rocío para SEO y difusión: verificar el sitio en Google Search Console y enviar el sitemap (no hay registro de que esté hecho), evaluar dominio propio, y publicar cada nota en LinkedIn y Substack.
 
