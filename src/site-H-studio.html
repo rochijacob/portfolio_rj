@@ -441,7 +441,7 @@ function render(t) {
   ${sec("about", t.h.about, `${portrait()}<p class="lead">${t.profile[0]}</p>${t.profile.slice(1).map(p => `<p>${p}</p>`).join("")}
     <div class="experience" id="experience"><h3>${t.expFold}</h3><h4>${t.expWork}</h4><ul class="xp">${workHistory(t)}</ul><h4>${t.expEdu}</h4><ul class="xp">${t.timeline.filter(e => e.kind === "edu").map(e => `<li><span><b>${e.role}</b><span class="s">${e.org}</span></span><span class="k">${e.when}</span></li>`).join("")}</ul></div>`)}
 
-  ${sec("writing", t.h.writing, `<p>${t.writingIntro}</p><ul class="xp posts">${content.writing.map(w => `<li><span><a href="${w.url[lang]}"><b>${w.title[lang]}</b></a><span class="s">${w.dek[lang]}</span></span><span class="k">${fmtDate(w.date)}</span></li>`).join("")}</ul>`)}
+  ${sec("writing", t.h.writing, `<p>${t.writingIntro}</p><ul class="xp posts">${content.writing.map(w => `<li><span><a href="${w.url[lang]}"><b>${w.title[lang]}</b></a><span class="s">${w.dek[lang]}</span></span><span class="k">${fmtDate(w.date)}</span></li>`).join("")}</ul><p><a href="${t.writingUrl}">${t.writingAll} →</a></p>`)}
 
   ${sec("books", t.off.t, `<p class="off"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${t.off.p}</p><h3 class="sub">${t.h.books}</h3>${bookShelf()}`)}
 

@@ -7,7 +7,7 @@ import { POSTS, PRICES_FILE } from '../src/blog.mjs';
 const prices = JSON.parse(readFileSync(PRICES_FILE, 'utf8'));
 let changed = false, failed = 0;
 
-for (const ticker of [...new Set(POSTS.map(p => p.data.ticker))]) {
+for (const ticker of [...new Set(POSTS.map(p => p.data.ticker).filter(Boolean))]) {
   try {
     const res = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${ticker}?range=10d&interval=1d`, {
       headers: { 'User-Agent': 'Mozilla/5.0 (portfolio price updater)' }, signal: AbortSignal.timeout(20000) });

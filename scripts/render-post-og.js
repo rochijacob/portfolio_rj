@@ -7,6 +7,10 @@ const { pathToFileURL } = require('node:url');
 const root = path.join(__dirname, '..');
 // Facts shown on the card, per post. Same numbers as the post data.
 const cards = {
+  '800-mails': {
+    en: { kicker: 'Article · December 2026' },
+    es: { kicker: 'Artículo · Diciembre 2026' }
+  },
   uber: {
     en: { kicker: 'NYSE: UBER · Equity research · December 2026', stats: [['US$89', 'Fair value'], ['US$82', 'Weighted value'], ['US$60.55', 'Price (Dec 10)'], ['3% a year', 'Implied growth']] },
     es: { kicker: 'NYSE: UBER · Análisis de acciones · Diciembre 2026', stats: [['US$89', 'Valor justo'], ['US$82', 'Valor ponderado'], ['US$60,55', 'Precio (10 dic)'], ['3% anual', 'Crecimiento implícito']] }
@@ -42,7 +46,7 @@ const cards = {
         </style></head><body><main>
         <div class="top"><span class="name">Rocío Jacob</span><span class="k">${c.kicker}</span></div>
         <h1>${t.title}<span>${t.titleAccent}</span></h1>
-        <dl>${c.stats.map(([v, k]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+        ${c.stats ? `<dl>${c.stats.map(([v, k]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
         </main></body></html>`, { waitUntil: 'networkidle' });
       await page.evaluate(() => document.fonts.ready);
       await page.screenshot({ path: path.join(root, 'blog', post.slug, `og-${lang}.png`) });

@@ -45,6 +45,10 @@ Segunda tanda, también aplicada:
 - **Primera entrada en "Actualizaciones"** (EN y ES), desde `updates` del JSON. El `dateModified` del JSON-LD toma esa fecha.
 - **PDF:** `blog/vista/vista-research.pdf`, con botón "Reporte completo (PDF, 24 páginas)". Substack sigue vacío en el paquete: sin botón ni bloque de suscripción hasta que haya link.
 
+**Índice de Escritos (2026-12-23, sin publicar, misma rama).** `blog/` (EN) y `blog/es.html` (ES), generados desde `POSTS` por `src/blog.mjs`, en el sitemap. Cada nota termina con "Más escritos" y la home enlaza al índice. Los textos del índice son del agente, a revisar. Pendiente de Rocío para SEO y difusión: verificar el sitio en Google Search Console y enviar el sitemap (no hay registro de que esté hecho), evaluar dominio propio, y publicar cada nota en LinkedIn y Substack.
+
+**Primer artículo no financiero (2026-12-23, sin publicar: en `claude/confident-maxwell-93zoqa`, `main` sigue igual hasta que Rocío lo pida).** "Nadie necesitaba leer esos 800 mails" (`blog/800-mails.html` y `-es.html`, datos en `src/posts/800-mails.mjs`, `kind: 'article'`: sin precio, rating ni disclaimer). Rocío eligió la **versión anónima**: "una universidad" en lugar de "la universidad donde trabajo" y sin la copia nocturna de datos. El ES es su texto con esos cambios; el **EN, la bajada y la descripción SEO son del agente y esperan su visto bueno**.
+
 **Segundo post (Vista Energy) y precio automático (2026-12-18; publicado en `main` a pedido de Rocío).**
 
 - **Vista Energy (VIST):** `blog/vista.html` y `blog/vista-es.html`, desde el paquete de Rocío (`vista.json`, `vista.md`, 6 gráficos; sin PDF). El EN sale de su `.md`; el **ES es traducción del agente** (el paquete no traía fuente en español). Titular tomado de su imagen OG ("Vista is priced for US$74 oil" / "El precio de Vista ya supone petróleo a US$74"); la bajada, la línea de la home y la traducción completa **esperan su visto bueno**.

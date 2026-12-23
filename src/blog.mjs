@@ -3,11 +3,14 @@
 // ticker in src/posts/prices.json (updated every weekday by scripts/update-prices.mjs).
 // Output: blog/<slug>.html (EN) and blog/<slug>-es.html (ES).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import mails from './posts/800-mails.mjs';
 import uber from './posts/uber.mjs';
 import vista from './posts/vista.mjs';
 
-export const POSTS = [vista, uber]; // newest first
+export const POSTS = [mails, vista, uber]; // newest first
 export const postPath = (post, lang) => `blog/${post.slug}${lang === 'es' ? '-es' : ''}.html`;
+export const indexPath = lang => (lang === 'es' ? 'blog/es.html' : 'blog/index.html');
+const indexUrl = lang => (lang === 'es' ? 'es.html' : './');
 export const PRICES_FILE = new URL('./posts/prices.json', import.meta.url);
 const lastClose = post => JSON.parse(readFileSync(PRICES_FILE, 'utf8'))[post.data.ticker] || post.data.referencePrice;
 
@@ -160,10 +163,48 @@ function figure(key, post, t, lang) {
 }
 
 /* ---------- Page ---------- */
+const header = (href, lang, t) => `<a class="skip" href="#post">${lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
+<header class="w hd">
+  <a class="me" href="${homeUrl(lang)}">${esc(t.home)}</a>
+  <span class="ctl"><span class="lg" role="group" aria-label="${lang === 'es' ? 'Idioma' : 'Language'}">${['en', 'es'].map(l => `<a href="${href(l)}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ''} aria-label="${l === 'es' ? 'Español' : 'English'}">${l.toUpperCase()}</a>`).join('')}</span><button type="button" class="theme" data-theme-btn aria-label="${lang === 'es' ? 'Cambiar tema claro u oscuro' : 'Toggle light / dark'}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z"/></svg></button></span>
+</header>`;
+const footer = (href, lang) => {
+  const other = lang === 'es' ? 'en' : 'es';
+  return `<footer class="w k"><span>© 2026 Rocío Jacob</span><span lang="${other}"><a href="${href(other)}" hreflang="${other}">${other === 'es' ? 'Leer en español' : 'Read in English'}</a></span></footer>`;
+};
+const postHref = post => lang => `${post.slug}${lang === 'es' ? '-es' : ''}.html`;
+const writingName = lang => (lang === 'es' ? 'Escritos' : 'Writing');
+/* A list of posts, used by the index and at the end of each post. */
+const postList = (posts, lang, h = 'h2') => `<ul class="posts">${posts.map(p => `<li><time class="k" datetime="${p.data.publishedDate}">${date(p.data.publishedDate, lang, 'long')}</time><${h}><a href="${postHref(p)(lang)}">${esc(p[lang].title + p[lang].titleAccent)}</a></${h}><p>${esc(p[lang].dek)}</p></li>`).join('')}</ul>`;
+const more = (post, lang) => `<nav class="more" aria-labelledby="more-h"><h2 id="more-h">${lang === 'es' ? 'Más escritos' : 'More writing'}</h2>${postList(POSTS.filter(p => p !== post), lang, 'h3')}<p><a href="${indexUrl(lang)}">${lang === 'es' ? 'Ver todos' : 'See all'} →</a></p></nav>`;
+const homeUrl = lang => (lang === 'es' ? '../es.html' : '../');
+
+/* A plain article: no rating, price or disclaimer. */
+function articleBody(post, lang) {
+  const t = post[lang], d = post.data;
+  return `${header(postHref(post), lang, t)}
+<main id="post" class="w">
+<article>
+  <div class="top">
+    <p class="k"><a href="${indexUrl(lang)}">${esc(t.writing)}</a> · ${esc(t.kicker)} · <time datetime="${d.publishedDate}">${date(d.publishedDate, lang, 'long')}</time></p>
+    <h1>${esc(t.title)}<span>${esc(t.titleAccent)}</span></h1>
+    <p class="dek">${esc(t.dek)}</p>
+  </div>
+  <div class="prose">
+    ${t.sections.map(s => `<section>${s.h ? `<h2>${esc(s.h)}</h2>` : ''}${s.body.map(p => `<p>${esc(p)}</p>`).join('')}</section>`).join('')}
+    ${more(post, lang)}
+    <p class="back"><a href="${homeUrl(lang)}">← ${esc(t.back)}</a></p>
+  </div>
+</article>
+</main>
+${footer(postHref(post), lang)}`;
+}
+
 function body(post, lang) {
-  const t = post[lang], d = post.data, other = lang === 'es' ? 'en' : 'es', close = lastClose(post);
+  if (post.kind === 'article') return articleBody(post, lang);
+  const t = post[lang], d = post.data, close = lastClose(post);
   const upside = d.weightedValue / close.value - 1;
-  const home = lang === 'es' ? '../es.html' : '../';
+  const home = homeUrl(lang);
   const para = ps => (ps || []).map(p => `<p>${esc(p)}</p>`).join('');
   const figs = keys => (keys || []).map(k => figure(k, post, t, lang)).join('');
   const grid = g => `<div class="tbl" role="region" aria-label="${esc(g.caption)}" tabindex="0"><table><caption class="sr">${esc(g.caption)}</caption><thead><tr>${g.cols.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${g.rows.map(r => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -176,15 +217,11 @@ function body(post, lang) {
     (s.list ? `<ul class="pts">${s.list.map(([b, rest]) => `<li><b>${esc(b)}</b> ${esc(rest)}</li>`).join('')}</ul>` : '') +
     figs(s.charts) + para(s.after) + (s.grid ? grid(t[s.grid]) : '') + para(s.after2) + figs(s.chartsAfter) + (s.table ? scenarioTable() : '') + `</section>`;
   const updates = [...d.updates].sort((a, b) => b.date.localeCompare(a.date));
-  return `<a class="skip" href="#post">${lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
-<header class="w hd">
-  <a class="me" href="${home}">${esc(t.home)}</a>
-  <span class="ctl"><span class="lg" role="group" aria-label="${lang === 'es' ? 'Idioma' : 'Language'}">${['en', 'es'].map(l => `<a href="${post.slug}${l === 'es' ? '-es' : ''}.html" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ''} aria-label="${l === 'es' ? 'Español' : 'English'}">${l.toUpperCase()}</a>`).join('')}</span><button type="button" class="theme" data-theme-btn aria-label="${lang === 'es' ? 'Cambiar tema claro u oscuro' : 'Toggle light / dark'}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z"/></svg></button></span>
-</header>
+  return `${header(postHref(post), lang, t)}
 <main id="post" class="w">
 <article>
   <div class="top">
-    <p class="k"><a href="${home}#writing">${esc(t.writing)}</a> · ${esc(t.kicker)} · <time datetime="${d.publishedDate}">${date(d.publishedDate, lang, 'long')}</time>${updates[0]?.date > d.publishedDate ? ` · ${esc(t.updated)}: <time datetime="${updates[0].date}">${date(updates[0].date, lang, 'long')}</time>` : ''}</p>
+    <p class="k"><a href="${indexUrl(lang)}">${esc(t.writing)}</a> · ${esc(t.kicker)} · <time datetime="${d.publishedDate}">${date(d.publishedDate, lang, 'long')}</time>${updates[0]?.date > d.publishedDate ? ` · ${esc(t.updated)}: <time datetime="${updates[0].date}">${date(updates[0].date, lang, 'long')}</time>` : ''}</p>
     <h1>${esc(t.title)}<span>${esc(t.titleAccent)}</span></h1>
     <p class="dek">${esc(t.dek)}</p>
     <p class="meta"><span class="tick">${d.exchange}: ${d.ticker}</span><span>${esc(t.sector)}</span><span>${esc(t.analysis)}: ${date(d.analysisDate, lang, 'long')}</span></p>
@@ -203,11 +240,12 @@ function body(post, lang) {
     ${d.links.substack ? `<section class="sub"><h2>${esc(t.subscribe.h)}</h2><a class="btn" href="${esc(d.links.substack)}" target="_blank" rel="noopener">${esc(t.subscribe.cta)} ↗</a></section>` : ''}
     <section class="updates"><h2>${esc(t.updates.h)}</h2>${updates.length ? `<ul>${updates.map(u => `<li><time class="k" datetime="${u.date}">${date(u.date, lang)}</time><b>${esc(u[lang].title)}</b><p>${esc(u[lang].text)}</p></li>`).join('')}</ul>` : `<p class="s">${esc(t.updates.none)}</p>`}</section>
     <p class="disc">${esc(t.disclaimer)}</p>
+    ${more(post, lang)}
     <p class="back"><a href="${home}">← ${esc(t.back)}</a></p>
   </div>
 </article>
 </main>
-<footer class="w k"><span>© 2026 Rocío Jacob</span><span lang="${other}"><a href="${post.slug}${other === 'es' ? '-es' : ''}.html" hreflang="${other}">${other === 'es' ? 'Leer en español' : 'Read in English'}</a></span></footer>`;
+${footer(postHref(post), lang)}`;
 }
 
 function head(post, lang, origin) {
@@ -217,7 +255,7 @@ function head(post, lang, origin) {
   const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: t.seo.title, description: t.seo.description,
     datePublished: d.publishedDate, dateModified: modified, image, inLanguage: lang, mainEntityOfPage: url,
     author: { '@type': 'Person', '@id': origin + '#person', name: 'Rocío Jacob', url: origin },
-    about: { '@type': 'Corporation', name: d.company, tickerSymbol: `${d.exchange}: ${d.ticker}` } };
+    ...(d.ticker && { about: { '@type': 'Corporation', name: d.company, tickerSymbol: `${d.exchange}: ${d.ticker}` } }) };
   return `<title>${esc(t.seo.title)} | Rocío Jacob</title>
 <meta name="description" content="${esc(t.seo.description)}">
 <link rel="canonical" href="${url}">
@@ -244,6 +282,38 @@ ${['en', 'es'].map(l => `<link rel="alternate" hreflang="${l}" href="${origin + 
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`;
 }
 
+const INDEX = {
+  en: { home: 'Rocío Jacob', title: 'Writing', dek: 'Notes on product, finance and what I am learning.', seo: 'Articles and equity research by Rocío Jacob on automation, product and finance.', back: 'Back to the portfolio' },
+  es: { home: 'Rocío Jacob', title: 'Escritos', dek: 'Notas sobre producto, finanzas y lo que voy aprendiendo.', seo: 'Artículos y análisis de acciones de Rocío Jacob sobre automatización, producto y finanzas.', back: 'Volver al portfolio' }
+};
+function indexPage(tpl, lang, origin) {
+  const t = INDEX[lang], url = l => origin + (l === 'es' ? 'blog/es.html' : 'blog/');
+  const image = origin + `og-hero-${lang}.png`, title = `${t.title} | Rocío Jacob`;
+  const head = `<title>${title}</title>
+<meta name="description" content="${esc(t.seo)}">
+<link rel="canonical" href="${url(lang)}">
+${['en', 'es'].map(l => `<link rel="alternate" hreflang="${l}" href="${url(l)}">`).join('\n')}
+<link rel="alternate" hreflang="x-default" href="${url('en')}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${url(lang)}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${esc(t.seo)}">
+<meta property="og:image" content="${image}">
+<meta name="twitter:card" content="summary_large_image">`;
+  const page = `${header(indexUrl, lang, t)}
+<main id="post" class="w">
+<article>
+  <div class="top"><h1>${t.title}</h1><p class="dek">${esc(t.dek)}</p></div>
+  <div class="prose">${postList(POSTS, lang)}
+    <p class="back"><a href="${homeUrl(lang)}">← ${esc(t.back)}</a></p>
+  </div>
+</article>
+</main>
+${footer(indexUrl, lang)}`;
+  return tpl.replace('<html lang="en">', `<html lang="${lang}">`).replace('<!--HEAD-->', () => head).replace('<!--BODY-->', () => page);
+}
+
 export function buildBlog(dir, origin) {
   const tpl = readFileSync(new URL('site-post.html', dir), 'utf8');
   mkdirSync(new URL('../blog/', dir), { recursive: true });
@@ -254,5 +324,7 @@ export function buildBlog(dir, origin) {
     writeFileSync(new URL('../' + postPath(post, lang), dir), html);
     console.log(postPath(post, lang), (Buffer.byteLength(html) / 1024).toFixed(1) + ' KB');
   }
-  return POSTS.flatMap(post => ['en', 'es'].map(lang => postPath(post, lang)));
+  for (const lang of ['en', 'es']) writeFileSync(new URL('../' + indexPath(lang), dir), indexPage(tpl, lang, origin));
+  // Sitemap URLs: the English index is served as blog/.
+  return ['blog/', indexPath('es'), ...POSTS.flatMap(post => ['en', 'es'].map(lang => postPath(post, lang)))];
 }

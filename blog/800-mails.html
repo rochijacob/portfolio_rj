@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TW2MSTRV');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FFMYCXQZFJ"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-FFMYCXQZFJ');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f6f7">
+<title>Nobody needed to read those 800 emails | Rocío Jacob</title>
+<meta name="description" content="How we automated thesis submissions and defence scheduling at a university, and what could not be automated.">
+<link rel="canonical" href="https://rochijacob.github.io/portfolio_rj/blog/800-mails.html">
+<link rel="alternate" hreflang="en" href="https://rochijacob.github.io/portfolio_rj/blog/800-mails.html">
+<link rel="alternate" hreflang="es" href="https://rochijacob.github.io/portfolio_rj/blog/800-mails-es.html">
+<link rel="alternate" hreflang="x-default" href="https://rochijacob.github.io/portfolio_rj/blog/800-mails.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rochijacob.github.io/portfolio_rj/blog/800-mails.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Rocío Jacob">
+<meta property="og:title" content="Nobody needed to read those 800 emails">
+<meta property="og:description" content="How we automated thesis submissions and defence scheduling at a university, and what could not be automated.">
+<meta property="og:image" content="https://rochijacob.github.io/portfolio_rj/blog/800-mails/og-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nobody needed to read those 800 emails. An article by Rocío Jacob.">
+<meta property="article:published_time" content="2026-12-23">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nobody needed to read those 800 emails">
+<meta name="twitter:description" content="How we automated thesis submissions and defence scheduling at a university, and what could not be automated.">
+<meta name="twitter:image" content="https://rochijacob.github.io/portfolio_rj/blog/800-mails/og-en.png">
+<meta name="twitter:image:alt" content="Nobody needed to read those 800 emails. An article by Rocío Jacob.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Nobody needed to read those 800 emails","description":"How we automated thesis submissions and defence scheduling at a university, and what could not be automated.","datePublished":"2026-12-23","dateModified":"2026-12-23","image":"https://rochijacob.github.io/portfolio_rj/blog/800-mails/og-en.png","inLanguage":"en","mainEntityOfPage":"https://rochijacob.github.io/portfolio_rj/blog/800-mails.html","author":{"@type":"Person","@id":"https://rochijacob.github.io/portfolio_rj/#person","name":"Rocío Jacob","url":"https://rochijacob.github.io/portfolio_rj/"}}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23003049'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='15' font-weight='700' text-anchor='middle' fill='%23fdf0d5'%3ERJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script>/* Same theme key as the home page, set before paint. */
+try{var s=localStorage.getItem("rj-theme");document.documentElement.dataset.theme=s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<style>
+/* Post: the article layout from the A lab (centred serif title, narrow reading column, a note box)
+   dressed in H's rules: one accent, hairlines instead of cards, Geist + Geist Mono, a little serif.
+   Charts are inline SVG coloured with the same variables, so they follow the dark theme. */
+:root{--bg:#f4f6f7;--acc:#5a8fb1;--ink:#003049;--soft:#4a6676;--hair:rgba(0,48,73,.16);--dot:rgba(0,48,73,.06);--blue:#1b5e85;--wash:rgba(90,143,177,.2);
+  --serif:"Instrument Serif",Georgia,serif;--txt:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=dark]{--bg:#00202f;--acc:#7fb2d2;--ink:#f0f4f6;--soft:#a3b9c5;--hair:rgba(240,244,246,.17);--dot:rgba(240,244,246,.045);--blue:#a9d0e8;--wash:rgba(127,178,210,.22)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg) radial-gradient(circle,var(--dot) 1.1px,transparent 1.3px) 0 0/22px 22px;color:var(--ink);font:400 1.0625rem/1.7 var(--txt);-webkit-font-smoothing:antialiased}
+::selection{background:color-mix(in srgb,#e56b9a 42%,transparent);color:inherit}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:var(--hair);transition:text-decoration-color .2s,color .2s}
+a:hover{text-decoration-color:currentColor;color:var(--blue)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:var(--ink);color:var(--bg);padding:8px 12px;z-index:99}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.w{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.k{font:400 .75rem/1.6 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+.k a{text-decoration:none}
+.s{font-size:.875rem;color:var(--soft)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px}
+.hd .me{font-weight:600;text-decoration:none;padding:10px 0;letter-spacing:-.01em}
+.ctl{display:flex;align-items:center;gap:8px}
+.lg{display:inline-flex;gap:2px;padding:3px;border-radius:10px;border:1px solid var(--hair)}
+.lg a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:36px;border-radius:8px;text-decoration:none;font:500 .75rem var(--mono);letter-spacing:.06em;color:var(--soft)}
+.lg a[aria-current=true]{background:var(--ink);color:var(--bg)}
+.theme{width:44px;height:44px;border-radius:10px;border:1px solid var(--hair);display:inline-flex;align-items:center;justify-content:center}
+.theme svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+article{max-width:760px;margin:0 auto;padding:clamp(32px,6vw,72px) 0 48px}
+.top{text-align:center}
+h1{font:400 clamp(2.6rem,1.4rem + 4.6vw,4.6rem)/1.02 var(--serif);letter-spacing:-.015em;margin:18px 0 20px;text-wrap:balance}
+h1 span{color:var(--acc);font-style:italic}
+.dek{font-size:1.1875rem;line-height:1.55;color:var(--soft);max-width:600px;margin:0 auto 26px;text-wrap:pretty}
+.meta,.rate{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:0 0 10px;font-size:.875rem;color:var(--soft)}
+.tick{font:500 .8125rem var(--mono);letter-spacing:.06em;color:var(--ink)}
+.rate{align-items:center}
+.pill{font:500 .75rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--bg);background:var(--ink);padding:7px 11px;border-radius:6px;border:1px solid var(--ink)}
+/* Avoid / sell: outlined, so the rating never relies on a colour the palette doesn't have. */
+.pill.avoid{background:transparent;color:var(--ink)}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin:48px 0 0;border-top:1px solid var(--hair);font-variant-numeric:tabular-nums}
+.metrics>div{padding:18px 0 0}
+.metrics dt{font:400 .75rem/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.metrics dd{margin:6px 0 0}
+.big{display:block;font:500 clamp(1.75rem,1.4rem + 1vw,2rem)/1.15 var(--txt);letter-spacing:-.02em}
+.up{color:var(--blue)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 0}
+.btn,.btn2{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:10px;text-decoration:none;font-weight:500;font-size:.9375rem}
+.btn{background:var(--ink);color:var(--bg)}.btn:hover{color:var(--bg);background:var(--blue)}
+.btn2{border:1px solid var(--hair)}
+.prose{margin-top:56px}
+.prose h2{font:500 1.375rem/1.3 var(--txt);letter-spacing:-.02em;margin:64px 0 14px}
+.prose p{margin:0 0 1.1em}
+.note{border:1px dashed var(--hair);border-radius:10px;padding:16px 20px;color:var(--soft);font-size:.9688rem}
+.plain{border-left:2px solid var(--acc);padding:2px 0 2px 18px;margin:26px 0}
+.plain p{margin:4px 0 0;font:italic 400 1.375rem/1.4 var(--serif)}
+.pts{list-style:none;margin:0 0 1.1em;padding:0}
+.pts li{padding:12px 0;border-top:1px solid var(--hair)}.pts li:first-child{border-top:0;padding-top:0}
+.pts b{font-weight:600}
+.chart{margin:36px 0 40px}
+.chart figcaption b{display:block;font-weight:600;font-size:1rem;line-height:1.4}
+.chart figcaption span{display:block;font-size:.875rem;color:var(--soft);margin-bottom:14px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .cn{display:none}
+@media(max-width:560px){.chart .cw{display:none}.chart .cn{display:block}}
+.src{font:400 .7188rem/1.5 var(--mono);color:var(--soft);margin:10px 0 0!important}
+svg .grid{stroke:var(--hair);stroke-width:1}
+svg .base{stroke:var(--soft);stroke-width:1;opacity:.7}
+svg .zero{stroke:var(--soft);stroke-width:1;stroke-dasharray:2 3;opacity:.6}
+svg .ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+svg .ln-soft{fill:none;stroke:var(--acc);stroke-width:1.3;stroke-linejoin:round;opacity:.75}
+svg .dot{fill:var(--ink)}
+svg .med{stroke:var(--acc);stroke-width:1.2;stroke-dasharray:5 4}
+svg .price{stroke:var(--blue);stroke-width:1.3;stroke-dasharray:5 4}
+svg .vmark{stroke:var(--blue);stroke-width:1.3;stroke-dasharray:2 3}
+svg .vsoft{stroke:var(--soft);stroke-width:1.2;stroke-dasharray:2 3}
+svg .pt{fill:var(--ink)}
+svg .pt-me{fill:var(--acc);stroke:var(--ink);stroke-width:1.5}
+svg .bar-ink{fill:var(--ink)}
+svg .bar-acc{fill:var(--acc)}
+svg .bar-wash{fill:var(--wash);stroke:var(--acc);stroke-width:1}
+svg text{font-family:var(--txt)}
+svg .ax{font:400 11.5px var(--mono);fill:var(--soft)}
+svg .lab{font-size:13px;fill:var(--ink)}
+svg .lab.strong,svg .val{font-weight:600}
+svg .val{font-size:14px;fill:var(--ink)}
+svg .acc{fill:var(--blue)}
+.tbl+p{margin-top:24px}
+.tbl{overflow-x:auto;margin:8px 0 0;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:.9375rem;min-width:560px}
+th,td{text-align:left;padding:12px 12px 12px 0;border-top:1px solid var(--hair);vertical-align:top}
+thead th{font:400 .7188rem/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--soft);border-top:0}
+tbody th,tfoot th{font-weight:500}
+td:nth-child(3){color:var(--soft)}
+.n{text-align:right;white-space:nowrap}
+tfoot th,tfoot td{border-top:1px solid var(--ink);font-weight:600}
+th:last-child,td:last-child{padding-right:0}
+.watch{margin:64px 0 0;padding:22px 24px;border-radius:10px;background:var(--wash)}
+.watch h2{margin:0 0 12px!important;font-size:1.125rem!important}
+.watch dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px}
+.watch dt{font:400 .75rem/1.9 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+.watch dd{margin:0}
+.updates ul{list-style:none;margin:0;padding:0}.updates li{padding:14px 0;border-top:1px solid var(--hair)}.updates b{display:block}
+.disc{margin-top:56px!important;padding-top:18px;border-top:1px solid var(--hair);font-size:.875rem;color:var(--soft)}
+.back a{display:inline-block;padding:10px 0}
+.posts{list-style:none;margin:0;padding:0}
+.posts li{padding:20px 0;border-top:1px solid var(--hair)}
+.posts h2,.posts h3{font:500 1.1875rem/1.35 var(--txt);letter-spacing:-.01em;margin:6px 0 4px!important}
+.posts p{margin:0!important;color:var(--soft);font-size:.9375rem}
+.more{margin-top:64px}.more>h2{margin-top:0!important}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:22px 0 28px}
+footer a{display:inline-block;padding:10px 0}
+@media(max-width:640px){
+  .metrics{grid-template-columns:1fr}.metrics>div+div{border-top:1px solid var(--hair);margin-top:18px}
+  .watch dl{grid-template-columns:1fr;gap:2px}.watch dd+dt{margin-top:10px}
+  .prose h2{margin-top:52px}
+}
+</style>
+</head>
+<body>
+<noscript><style>.theme{display:none}</style></noscript>
+<a class="skip" href="#post">Skip to content</a>
+<header class="w hd">
+  <a class="me" href="../">Rocío Jacob</a>
+  <span class="ctl"><span class="lg" role="group" aria-label="Language"><a href="800-mails.html" hreflang="en" lang="en" aria-current="true" aria-label="English">EN</a><a href="800-mails-es.html" hreflang="es" lang="es" aria-label="Español">ES</a></span><button type="button" class="theme" data-theme-btn aria-label="Toggle light / dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z"/></svg></button></span>
+</header>
+<main id="post" class="w">
+<article>
+  <div class="top">
+    <p class="k"><a href="./">Writing</a> · Article · <time datetime="2026-12-23">December 23, 2026</time></p>
+    <h1>Nobody needed to read <span>those 800 emails</span></h1>
+    <p class="dek">It looked like a speed problem. It was a question nobody had asked.</p>
+  </div>
+  <div class="prose">
+    <section><p>Think of the most repetitive task in your job. Have you ever asked whether it needed doing at all?</p><p>At a university, the day thesis submissions close, eight hundred emails arrive. All at once, because everyone submits at the last minute.</p><p>On the other side there were two people. They opened an email, logged into the system, checked that the thesis was there and wrote it down in a spreadsheet. Then they tried to work out who that student had written it with. Then who the mentor was. And they opened the next one.</p><p>That was only the start. Once the list was ready, the hard part began: getting the examiners to agree on a day and a time. It was done by email, in threads that grew until someone gave in or nobody replied. Sometimes there was no agreement. Sometimes two defences ended up overlapping.</p><p>It was a process full of errors, and none of them came from a lack of effort. It depended on two people copying hundreds of records correctly during the most pressured days of the year.</p></section><section><h2>The data was already there</h2><p>The obvious solution was to read the emails faster: a program that opened them, pulled out the names and filled in the spreadsheet. It would have worked, and it would have meant solving the wrong problem very well.</p><p>I realised this while looking at something else. The university already gathered the data from its systems in one place. The thesis data was in there: who had submitted, what and when. What they were rebuilding email by email was already written down.</p><p>The email was never the information. It was only the notice that the information existed.</p><p>But data being stored doesn't mean it's ready to use. Before building anything, I sat down with the team and we checked, case by case, whether what the data said matched what they knew.</p><p>That's where the first problem showed up. Two classmates submitted the same thesis, but one wrote the title with a hyphen and the other with an extra space. To a person it was obviously the same work. To a computer they were two.</p><p>We made the grouping as accurate as possible. And since as accurate as possible isn't perfect, they are still the ones who confirm each group.</p><p>Only then did we build the first part. At the end of each day, the spreadsheet updated itself, with the submitted theses and the groups already formed.</p></section><section><h2>The hard part was agreeing</h2><p>Gathering the data was the easy half. The other half was a people problem: two examiners with full calendars who had to pick the same time without seeing each other.</p><p>In an email thread, everyone proposes blind. One offers Tuesday, the other replies that Thursday works, and it starts over.</p><p>We changed the question. Instead of &quot;does Tuesday work for you?&quot;, each examiner gets their theses, the work to read and the possible time slots, and marks the ones that work. We write to both at the same time.</p><p>The detail I like most is small. When the first one replies, the second sees those dates as a suggestion: these already work for your colleague. Nobody has to pick them, but nobody is proposing blind any more.</p><p>When both agree, the system checks that there is room at that time and that no examiner has to be at two defences at once. Overlapping defences no longer depend on someone noticing.</p><p>And if they don't agree? Each one receives the other's slots and enters theirs again. That seemed enough, until one examiner kept answering with the same day, precisely the one their colleague could never make. The system asked again and they gave the same answer again.</p><p>A person unblocked it, by telling them that day wasn't going to work. A rule came out of it: each examiner has to mark at least ten slots. What looked like an edge case was a badly asked question.</p></section><section><h2>What we didn't automate</h2><p>It would be neater to say the process now runs on its own. It doesn't.</p><p>A person still chooses the examiners, someone who knows each one's interests. We didn't touch that. And there was something I couldn't solve: I never managed to get the thesis file out of the system. Someone on the team still has to find it and upload it by hand.</p><p>So we designed around those limits. The team enters the examiners and marks &quot;ready to send&quot;. They confirm the groups are right and upload the thesis. At the end, they choose the date from the options the examiners already agreed on. With that, the defence goes into the calendar and the students get the notice.</p><p>They are few moments, and almost all of them involve a decision. Before, their job was moving data from one place to another. Now it is saying yes, or saying something is wrong.</p></section><section><h2>After the first submission round</h2><p>The process has now been through one real submission round. They didn't have to go through the emails, and they got back a huge amount of time. They were happy. What stayed with me most is that they didn't know this could be done.</p><p>Not everything went as planned. Along the way, someone started asking the examiners for their availability on their own, as it had always been done. When the form reached one of them, they answered something very reasonable: they had already told a person.</p><p>For them, the task was done. For the system, that examiner had never replied. We ended up entering their slots ourselves, by hand.</p><p>There was nothing to fix in the system. A new process doesn't replace the old one the day it starts working. They live side by side for a while, and someone has to take care of whatever falls in between.</p><p>The ones who complained were the examiners. Some had to come in on several different days, because when the date was chosen nobody saw that the examiner already had defences on another day.</p><p>They were right. We had solved getting two people to agree on a time, but not making that time convenient for someone with several defences. That's next: the system should suggest grouping each examiner's defences into as few days as possible.</p><p>I take it as a good sign. The complaints used to be about errors. Now they are about convenience.</p></section><section><h2>The question before the solution</h2><p>When someone shows me a manual process, my first instinct is still to think about how to make it faster. Now I try to ask something else: why does this step exist?</p><p>Often the answer is that someone, long ago, needed a piece of data and didn't know it was already somewhere else. The step stayed, and a whole job grew around it.</p><p>Eight hundred emails look like a speed problem. They were a question nobody had asked.</p></section>
+    <nav class="more" aria-labelledby="more-h"><h2 id="more-h">More writing</h2><ul class="posts"><li><time class="k" datetime="2026-12-18">December 18, 2026</time><h3><a href="vista.html">Vista is priced for US$72 oil</a></h3><p>Output tripled in three years and the stock looks cheap on this year’s oil price. On a normal one, the price already assumes Brent near US$72 for good.</p></li><li><time class="k" datetime="2026-12-17">December 17, 2026</time><h3><a href="uber.html">Uber is priced as if it stopped growing</a></h3><p>The stock fell 33% in a year. At US$60.55 the market prices in about 3% annual revenue growth, against 17.8% over the last three years.</p></li></ul><p><a href="./">See all →</a></p></nav>
+    <p class="back"><a href="../">← Back to the portfolio</a></p>
+  </div>
+</article>
+</main>
+<footer class="w k"><span>© 2026 Rocío Jacob</span><span lang="es"><a href="800-mails-es.html" hreflang="es">Leer en español</a></span></footer>
+<script>
+(function(){
+  var root=document.documentElement,b=document.querySelector("[data-theme-btn]"),
+    moon='<path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z"/>',
+    sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>';
+  function paint(){var dark=root.dataset.theme==="dark";b.setAttribute("aria-pressed",dark);b.querySelector("svg").innerHTML=dark?sun:moon}
+  paint();
+  b.addEventListener("click",function(){root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("rj-theme",root.dataset.theme)}catch(e){}paint()});
+})();
+</script>
+</body>
+</html>
