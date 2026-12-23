@@ -2,7 +2,7 @@
 
 Documento para que otro agente (o Rocío) retome el trabajo sin el historial de la conversación. Actualizalo cada vez que cambie una decisión.
 
-Última actualización: 2026-12-22.
+Última actualización: 2026-12-23.
 
 ## Objetivo
 
@@ -13,7 +13,9 @@ Un portfolio personal bilingüe (EN/ES) para Rocío Jacob, Buenos Aires.
 
 ## Estado
 
-**Segunda revisión: aire, navegación y textos (2026-12-22, lo más reciente; publicado en `main` a pedido de Rocío).**
+**Prueba de hero "antes y después" (2026-12-23, lo más reciente; SOLO en la rama de trabajo, no publicar sin que Rocío lo pida).** Para bajar el aspecto de plantilla, H estrena en la rama la variante C de `drafts/hero-variantes.html`: titular en Geist sin cursiva de color y, en lugar del Obelisco y la nota "mi base", un diagrama del caso de trabajos finales (`content.*.flow`, redacción del agente; falta el visto bueno y confirmar que el proceso es así). El skyline del pie queda. Para volver atrás, revertir el commit del hero. Las imágenes OG siguen mostrando el Obelisco y el titular anterior.
+
+**Segunda revisión: aire, navegación y textos (2026-12-22, publicado en `main` a pedido de Rocío).**
 
 - **Diseño:** "Trabajo" en el dock deja aire arriba del título; organización y fechas de las tarjetas van en dos renglones para que los títulos queden alineados; pie alineado; "Experiencia y formación" más chico que "Sobre mí"; sin "/" suelta en Servicios (celular). Los lomos muestran el autor completo en escritorio; en celular solo el título (el autor aparece al tocar).
 - **Carga:** desde la segunda página de la visita no hay loader; la clase `hold` retiene el primer pintado hasta tener las fuentes (máximo 400 ms) para que el titular no salte.

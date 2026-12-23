@@ -228,8 +228,15 @@ h3.sub{margin:40px 0 0;font:500 1rem/1.5 var(--txt);letter-spacing:0;color:var(-
 .end a.m{font-weight:500;overflow-wrap:anywhere;text-decoration-color:var(--acc);text-decoration-thickness:2px}
 footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:22px 0 20px}
 footer a{margin-left:22px;display:inline-block;padding:13px 0}footer a:first-child{margin-left:0}
+/* Hero: one real case, before and after. */
+.hero h1{font:600 clamp(2rem,1.2rem + 3vw,3.6rem)/1.08 var(--txt);letter-spacing:-.04em}
+.flow h2{font:400 1.25rem/1.4 var(--hand);color:var(--blue);margin:0 0 8px}
+.flow ol{list-style:none;margin:0;padding:0}.flow ol.old{margin-bottom:24px}
+.flow li{position:relative;border:1px solid var(--ink);border-radius:10px;padding:10px 16px;background:var(--bg);font-size:.9375rem;line-height:1.5}
+.flow li+li{margin-top:24px}.flow li+li::before{content:"↓";position:absolute;left:18px;top:-25px;line-height:24px}
+.flow .old li{border-style:dashed;color:var(--soft)}
 @media(max-width:860px){
-  .hero{grid-template-columns:minmax(0,1fr)}.hero h1{hyphens:auto;overflow-wrap:anywhere}.fig{justify-self:center;max-width:340px;margin-top:0;display:flex;align-items:center;gap:16px}
+  .hero{grid-template-columns:minmax(0,1fr)}.hero h1{hyphens:manual;overflow-wrap:break-word}.fig{justify-self:center;max-width:340px;margin-top:0;display:flex;align-items:center;gap:16px}
   .fig .sk{width:50%;height:190px;flex:none}.note{position:static;width:auto;min-width:0;flex:1}.note svg{display:none}
   .sec{display:block}.sec>h2{position:static}
   dialog.case{padding:28px 20px 24px}
@@ -308,7 +315,8 @@ footer a{margin-left:22px;display:inline-block;padding:13px 0}footer a:first-chi
   @keyframes send-record{0%,100%{opacity:0}12%{opacity:1}72%{transform:translate(144px,0);opacity:1}100%{transform:translate(144px,23px)}}
   /* first load only: the hero settles in and the croquis is drawn from left to right */
   .case-sketch{animation:unfold .22s var(--ease)}
-  [data-intro] :is(.hero h1,.today,.hero .cta,.pick){animation:settle .6s var(--ease) both}
+  [data-intro] :is(.hero h1,.today,.hero .cta,.flow,.pick){animation:settle .6s var(--ease) both}
+  [data-intro] .flow{animation-delay:.24s}
   [data-intro] .today{animation-delay:.08s}[data-intro] .hero .cta{animation-delay:.16s}
   [data-intro] .hero .sk{animation:draw 1.2s .2s var(--ease) both}[data-intro] .note{animation:settle .7s 1.1s var(--ease) both}
   html{scroll-behavior:smooth}
@@ -377,25 +385,11 @@ footer a{margin-left:22px;display:inline-block;padding:13px 0}footer a:first-chi
 <main id="main" class="w">
   <div class="hero" id="top">
     <div>
-      <h1>I build web products and automations <span>that reduce manual work.</span></h1>
-      <p class="today">I build the tool and run the project. Once it’s live, I watch how people use it and fix what gets in their way.</p>
+      <h1>Approvals arrived by email. Now they follow one process.</h1>
+      <p class="today">I built that at a university, and the team kept using Sheets and Gmail. Which of your processes is still manual?</p>
       <div class="cta"><a class="btn" href="#contact">Tell me about your project ↓</a><a class="work-link" href="#work">See the work ↓</a></div>
     </div>
-    <figure class="fig"><svg class="sk" viewBox="0 0 420 450" role="img" aria-label="Architectural drawing of the Obelisk of Buenos Aires with trees, people and a height dimension">
-<g class="context">
-  <path d="M18 400V300h46v100M24 306h34M74 400V258h40v142M70 264h48M306 400V270h42v130M302 276h50M360 400V318h42v82M356 324h50"/>
-  <path class="detail" d="M28 316v6h4v-6M28 332v6h4v-6M28 348v6h4v-6M28 364v6h4v-6M28 380v6h4v-6M40 316v6h4v-6M40 332v6h4v-6M40 348v6h4v-6M40 364v6h4v-6M40 380v6h4v-6M52 316v6h4v-6M52 332v6h4v-6M52 348v6h4v-6M52 364v6h4v-6M52 380v6h4v-6M82 272v6h4v-6M82 287v6h4v-6M82 302v6h4v-6M82 317v6h4v-6M82 332v6h4v-6M82 347v6h4v-6M82 362v6h4v-6M82 377v6h4v-6M93 272v6h4v-6M93 287v6h4v-6M93 302v6h4v-6M93 317v6h4v-6M93 332v6h4v-6M93 347v6h4v-6M93 362v6h4v-6M93 377v6h4v-6M104 272v6h4v-6M104 287v6h4v-6M104 302v6h4v-6M104 317v6h4v-6M104 332v6h4v-6M104 347v6h4v-6M104 362v6h4v-6M104 377v6h4v-6M314 284v6h4v-6M314 299v6h4v-6M314 314v6h4v-6M314 329v6h4v-6M314 344v6h4v-6M314 359v6h4v-6M314 374v6h4v-6M326 284v6h4v-6M326 299v6h4v-6M326 314v6h4v-6M326 329v6h4v-6M326 344v6h4v-6M326 359v6h4v-6M326 374v6h4v-6M338 284v6h4v-6M338 299v6h4v-6M338 314v6h4v-6M338 329v6h4v-6M338 344v6h4v-6M338 359v6h4v-6M338 374v6h4v-6M368 332v6h4v-6M368 347v6h4v-6M368 362v6h4v-6M368 377v6h4v-6M380 332v6h4v-6M380 347v6h4v-6M380 362v6h4v-6M380 377v6h4v-6M392 332v6h4v-6M392 347v6h4v-6M392 362v6h4v-6M392 377v6h4v-6"/>
-</g>
-<path class="wash" d="M210 40l13 44 9 296h-22Z"/>
-<path class="outline" d="M188 380l9-296 13-44 13 44 9 296ZM176 392v-12h68v12M166 400v-8h88v8"/>
-<path class="detail" d="M210 40v340M197 84h26M205 110v10h10v-10ZM204 352v28h12v-28ZM176 386h68"/>
-<path d="M120 400v-14h40v14M260 400v-14h40v14"/><text x="140" y="396" text-anchor="middle">B</text><text x="280" y="396" text-anchor="middle">A</text>
-<g class="context"><path d="M96 400v-20m0 8l-6-6m6 2l6-7M82 378c-7-6-3-14 3-15-1-11 14-15 20-7 10-1 15 13 7 19 0 8-9 13-15 7-5 3-11 2-15-4ZM330 400v-20m0 8l-6-6m6 2l6-7M316 378c-7-6-3-14 3-15-1-11 14-15 20-7 10-1 15 13 7 19 0 8-9 13-15 7-5 3-11 2-15-4ZM56 400v-34h9m-9 3h9M372 400v-34h-9m9 3h-9"/><circle cx="150" cy="387" r="1.8"/><path d="M150 390v5m-2.5 5 2.5-5 2.5 5m-6-8 3.5-2 3.5 2"/><circle cx="268" cy="387" r="1.8"/><path d="M268 390v5m-2.5 5 2.5-5 2.5 5m-6-8 3.5-2 3.5 2"/><circle cx="292" cy="387" r="1.8"/><path d="M292 390v5m-2.5 5 2.5-5 2.5 5m-6-8 3.5-2 3.5 2"/></g>
-<path d="M6 400h408"/><path class="detail" d="M14 405l-5 7M29.5 405l-5 7M45 405l-5 7M60.5 405l-5 7M76 405l-5 7M91.5 405l-5 7M107 405l-5 7M122.5 405l-5 7M138 405l-5 7M153.5 405l-5 7M169 405l-5 7M184.5 405l-5 7M200 405l-5 7M215.5 405l-5 7M231 405l-5 7M246.5 405l-5 7M262 405l-5 7M277.5 405l-5 7M293 405l-5 7M308.5 405l-5 7M324 405l-5 7M339.5 405l-5 7M355 405l-5 7M370.5 405l-5 7M386 405l-5 7M401.5 405l-5 7"/>
-<g class="guide"><path d="M244 40h28m-28 360h28M264 40v360M260 44l8-8m-8 368 8-8"/></g>
-<text x="278" y="220" text-anchor="middle" transform="rotate(-90 278 220)">67.5 m</text>
-<text x="210" y="432" text-anchor="middle">OBELISCO · AV. 9 DE JULIO</text>
-</svg><p class="note"><svg viewBox="0 0 74 40" aria-hidden="true"><path d="M70 6C52 4 30 10 14 30"/><path d="M12 18l1 13 13-3"/></svg>home base. I work remotely from here</p></figure>
+    <div class="flow"><h2>Before</h2><ol class="old"><li>Approvals arrive by email</li><li>Coordination is manual</li></ol><h2>After</h2><ol><li>Source data</li><li>Central data hub</li><li>Sheets and Gmail, as before</li><li>Confirmations and committees in one process</li></ol></div>
   </div>
 
   <div id="work"><section class="picks" data-track-view="section_view" data-track-id="work"><h2>Things I've built that people actually use</h2><div class="pk"><a class="pick" href="#fWK04" aria-haspopup="dialog" aria-controls="fWK04" data-case="WK.04" data-track-event="select_content" data-track-content-type="project" data-track-content-id="WK.04"><span class="pic"><svg class="sk" viewBox="0 0 240 150" aria-hidden="true">
@@ -645,6 +639,7 @@ const content = {
     labIntro: "Things I build out of curiosity.",
     off: { t: "Off the clock", p: "I draw, DJ electronic music and take photos. The hard part is choosing which idea to finish first." },
     today: "I combine product engineering, operations and business thinking to build tools that save time and support better decisions.",
+    flow: { h: "Approvals arrived by email. Now they follow one process.", p: "I built that at a university, and the team kept using Sheets and Gmail. Which of your processes is still manual?", before: "Before", after: "After", old: ["Approvals arrive by email", "Coordination is manual"], now: ["Source data", "Central data hub", "Sheets and Gmail, as before", "Confirmations and committees in one process"] },
     heroIntro: "I build the tool and run the project. Once it’s live, I watch how people use it and fix what gets in their way.",
     stories: {"WK.04":["Approvals arrived by email. I started by reading those notifications, then realized that reliable tracking meant going back to the underlying data.","I connected the workflow to the central data hub and kept Sheets and Gmail as the interface. The team kept its familiar tools; confirmations and committee scheduling now follow one coordinated process."],"WK.01":["I built and maintained the mobile app for a gym chain. With 40,000 people using it daily, my focus was speed and the details of using it in production.","My contribution was mobile development in React Native and Expo. The download count gives a sense of the product’s reach."],"WK.02":["Festivals needed to sell tickets and manage entry. I led a team of six building the platform.","I worked directly with client accounts and agreed roadmap priorities with them. The platform served events across the Americas, Europe and Asia."]},
     featured: {
@@ -867,6 +862,7 @@ const content = {
     labIntro: "Cosas que armo por curiosidad.",
     off: { t: "Fuera del trabajo", p: "Dibujo, paso música electrónica y saco fotos. Mi mayor desafío es elegir qué idea termino primero." },
     today: "Combino ingeniería de producto, operaciones y negocio para construir herramientas que ahorran tiempo y mejoran decisiones.",
+    flow: { h: "Las aprobaciones llegaban por mail. Ahora pasan por un solo circuito.", p: "Eso hice en una universidad, sin sacar al equipo de Sheets y Gmail. ¿Qué proceso tuyo sigue a mano?", before: "Antes", after: "Después", old: ["Las aprobaciones llegan por mail", "La coordinación es manual"], now: ["Datos de origen", "Repositorio central", "Sheets y Gmail, como siempre", "Confirmaciones y mesas en el mismo circuito"] },
     heroIntro: "Armo la herramienta y llevo el proyecto. Cuando sale, miro cómo se usa y arreglo lo que estorba.",
     stories: {"WK.04":["Las aprobaciones llegaban por mail. Empecé leyendo esos avisos, hasta que vi que el seguimiento necesitaba los datos de origen.","Conecté el flujo al repositorio central y mantuve Sheets y Gmail como interfaz. El equipo sigue trabajando ahí; las confirmaciones y la coordinación de mesas pasan por el mismo circuito."],"WK.01":["Desarrollé y mantuve la app móvil de una cadena de gimnasios. Con 40 mil personas usándola por día, trabajé sobre la velocidad y los detalles de uso en producción.","Mi aporte fue el desarrollo móvil en React Native y Expo. Las descargas dan una idea del tamaño del producto."],"WK.02":["Los festivales necesitaban vender entradas y controlar el acceso. Lideré el desarrollo de la plataforma con un equipo de seis personas.","Llevé las cuentas de los clientes directamente y definí con ellos qué entraba en la hoja de ruta. La plataforma se usó en eventos de América, Europa y Asia."]},
     featured: {
@@ -1299,11 +1295,11 @@ function render(t) {
 <main id="main" class="w">
   <div class="hero" id="top">
     <div>
-      <h1>${h1}</h1>
-      <p class="today">${t.heroIntro}</p>
+      <h1>${t.flow.h}</h1>
+      <p class="today">${t.flow.p}</p>
       <div class="cta"><a class="btn" href="#contact">${t.cta} ↓</a><a class="work-link" href="#work">${t.seeWork} ↓</a></div>
     </div>
-    <figure class="fig">${obelisk(t.j.opts[0].alt)}<p class="note"><svg viewBox="0 0 74 40" aria-hidden="true"><path d="M70 6C52 4 30 10 14 30"/><path d="M12 18l1 13 13-3"/></svg>${t.a.notes.here}</p></figure>
+    <div class="flow"><h2>${t.flow.before}</h2><ol class="old">${t.flow.old.map(x => `<li>${x}</li>`).join("")}</ol><h2>${t.flow.after}</h2><ol>${t.flow.now.map(x => `<li>${x}</li>`).join("")}</ol></div>
   </div>
 
   <div id="work"><section class="picks" data-track-view="section_view" data-track-id="work"><h2>${t.talk.work}</h2><div class="pk">${main.map((c, i) => { const f = t.featured[c.code]; return `<a class="pick" href="#${fid(c)}" aria-haspopup="dialog" aria-controls="${fid(c)}" data-case="${c.code}" data-track-event="select_content" data-track-content-type="project" data-track-content-id="${c.code}"><span class="pic">${SKETCH[c.code]()}</span><span class="tx"><span class="k">${c.org}</span><b>${f.title}</b><span class="sum">${f.summary}</span><span class="met"><span class="n">${f.number}</span>${f.label}</span><span class="go">${t.viewCase} →</span></span></a>`; }).join("")}
